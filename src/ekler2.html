@@ -1,0 +1,263 @@
+<!-- ======================= ÖRNEK TAKİBİ ======================= -->
+<section class="sayfa" id="p-takip" data-ad="Örnek takibi">
+  <h1>Örnek takibi</h1>
+  <p class="giris">Dışarı gönderdiğin örnek yola çıktı mı, ulaştı mı, sonucu geldi mi? Geciken satır kendini gösterir.</p>
+  <div class="not dikkat" id="nuOrnekNot" hidden><b>Örnek veri görüyorsun.</b> Uydurma satırlardır, kaydedilmez. <button class="dugme ince" data-is="nuornekkapat">Örneği kapat</button></div>
+  <h2 id="takip-yeni" data-k="Örnek yaz">Yeni örnek yaz</h2>
+  <div class="kart" id="nuForm"><div class="kartbas"><h3 id="nuBaslik">Yeni örnek</h3><span class="soluk kucuk">Hasta adı, kimlik ve protokol yazma</span></div>
+    <div class="czalan">
+      <label>Çizelgedeki vaka <select id="nuF_cz"></select></label>
+      <label>Hastalık <select id="nuF_h"></select></label>
+      <label>Örnek <input type="text" id="nuF_o" list="nuOrnekler" maxlength="80" autocomplete="off"><datalist id="nuOrnekler"></datalist></label>
+      <label>Alındığı zaman <span class="yanyana"><input type="datetime-local" id="nuF_t"><button class="dugme ince" data-nusimdi="1">Şimdi</button></span></label>
+      <label>Giden laboratuvar <input type="text" id="nuF_lab" maxlength="80" autocomplete="off"></label>
+      <label>Sonuç kaç günde beklenir? <input type="number" id="nuF_b" min="1" max="99"></label>
+      <label>Gönderi no <input type="text" id="nuF_kod" maxlength="40" placeholder="Kurye ya da sistem numarası" autocomplete="off"></label>
+      <label>Not <input type="text" id="nuF_n" maxlength="200" autocomplete="off"></label>
+    </div>
+    <div class="czalan zamanlar" id="nuZaman" hidden>
+      <label>Paketlendi <input type="datetime-local" id="nuF_p"></label><label>Yola çıktı <input type="datetime-local" id="nuF_y"></label><label>Ulaştı <input type="datetime-local" id="nuF_u"></label><label>Sonuç geldi <input type="datetime-local" id="nuF_s"></label><label>Sonuç <select id="nuF_sn"></select></label>
+    </div>
+    <p class="czipucu" id="nuIpucu" aria-live="polite"></p><p class="uyariyazi" id="nuHata" role="alert"></p>
+    <p><button class="dugme" data-is="nuekle" id="nuKaydet">Takibe ekle</button> <button class="dugme ince" data-is="nuvazgec" id="nuVazgec" hidden>Vazgeç</button></p>
+  </div>
+  <h2 id="takip-liste">Örnekler</h2>
+  <div class="ozetkutular" id="nuOzet"></div>
+  <div id="nuUyari"></div>
+  <div class="suzgec" id="nuSuz"></div>
+  <div id="nuTablo"></div>
+  <p class="czalt"><button class="dugme ince" data-is="nuyazdir">Yazdır ya da PDF yap</button> <button class="dugme ince" data-is="nucsv">Excel için indir</button> <button class="dugme ince" data-is="nubos">Elle doldurmak için boş liste</button> <button class="dugme ince" data-is="devirnotu">Devir notu hazırla</button></p>
+  <h2 id="takip-kural" data-k="Nasıl kullanılır?">Nasıl kullanılır?</h2>
+  <ol class="adimlar sik">
+    <li>Örnek alınınca satırı aç. Vaka çizelgede varsa ona bağla; hastalık kendiliğinden gelir.</li>
+    <li>Her aşamada satırdaki düğmeye bas: Paketlendi, Yola çıktı, Ulaştı. Saat kendiliğinden yazılır.</li>
+    <li>Ulaştığını varsayma, laboratuvarı arayıp sor. Kaybolan örnek ancak böyle fark edilir.</li>
+    <li>Sonuç gelince Pozitif, Negatif ya da Ret'e bas. Satır, gereği yapılana kadar açık kalır.</li>
+    <li>Pozitifte hekime söyle. O vaka tipini HBYS'de "kesin" yapınca Yapıldı'ya bas; çizelgedeki satır da "Kesin" olur.</li>
+  </ol>
+  <details><summary>Gecikme nasıl hesaplanıyor?</summary><div><ul class="liste sik"><li>Yolda: örneğin <a href="#/numune/tablo">tablodaki</a> en uzun süresi dolunca uyarı çıkar. Tabloda süre yoksa 3 günde uyarır.</li><li>Laboratuvarda: ulaştığı günden sonra, yazdığın beklenen gün sayısı geçince uyarır. Sayıyı değiştirebilirsin.</li><li>Beklenen günler takvim günüdür. Hafta sonu ve bayramda laboratuvar çalışmayabilir.</li><li>Bu liste resmî kayıt değildir. Resmî sonuç laboratuvar sisteminde ve İZCİ'dedir.</li></ul></div></details>
+</section>
+
+<!-- ======================= ÖRNEK VE DIŞ LABORATUVAR ======================= -->
+<section class="sayfa" id="p-numune" data-ad="Örnek ve dış laboratuvar">
+  <h1>Örnek ve dış laboratuvar</h1>
+  <p class="giris">Örneği hemşire alır, laboratuvar paketler. Senin işin doğru örneğin, doğru yere, zamanında gittiğini ve sonucun geri döndüğünü izlemektir.</p>
+
+  <h2 id="numune-akis" data-k="Kim ne yapar?">Kim ne yapar?</h2>
+  <div class="akis"><div><b>Hekim</b><span>Örneği ister, formu doldurur</span></div><i></i><div><b>Hemşire</b><span>Alır, başında etiketler</span></div><i></i><div><b>Laboratuvar</b><span>Serumu ayırır, paketler</span></div><i></i><div class="vurgu"><b>Sen</b><span>İl ile konuşur, yolu ve sonucu izlersin</span></div><i></i><div><b>Dış laboratuvar</b><span>Çalışır, sonucu bildirir</span></div></div>
+  <div class="kart vurgulu"><p>2025 Yönergesi iki işi sana verir: dışarı gidecek örneğin zamanında ve uygun koşulda alınmasını sağlamak, örneğin il koordinasyonunda gönderilmesini izlemek (<a href="#/yonerge/gorevler">m.7</a>). Hangi laboratuvara, hangi araçla, hangi gün gideceğini il belirler. Bunu <b>ilk hafta sorup yaz</b>.</p></div>
+
+  <h2 id="numune-sec" data-k="Hastalığa göre">Hangi örnek, nasıl, ne zamana kadar?</h2>
+  <div class="kart" id="nmForm"><div class="czalan nmalan">
+    <label>Hastalık <select id="nmH"></select></label>
+    <label>Örnek <select id="nmO"></select></label>
+    <label>Alınacağı saat <input type="datetime-local" id="nmT"></label>
+    <label>Yola çıkacağı saat <input type="datetime-local" id="nmC"></label>
+    <label>Yol kaç saat? <input type="number" id="nmY" min="0" max="240" step="0.5" value="12"></label>
+  </div><div id="nmSonuc" aria-live="polite"></div></div>
+
+  <h2 id="numune-tablo" data-k="Bütün tablo">Bütün örnekler tek tabloda</h2>
+  <div class="suzgec"><input type="search" id="nmAra" placeholder="Hastalık, tüp ya da form ara" aria-label="Örnek tablosunda ara"><span class="sayac" id="nmSayac"></span></div>
+  <div class="cipler" id="nmCip"></div>
+  <div class="tablokap uzun"><table class="nmtablo"><thead><tr><th>Hastalık</th><th>Örnek</th><th>Kap ve miktar</th><th>Şehir içi</th><th>Şehirler arası</th><th>Isı</th><th>Nereye?</th></tr></thead><tbody id="nmTablo"></tbody></table></div>
+  <p class="czalt"><button class="dugme ince" data-is="nmyazdir">Tabloyu yazdır</button></p>
+  <ul class="liste sik soluk" id="nmYokListe"></ul>
+  <div class="not dikkat"><b>Tablo HSGM rehberlerinden derlendi, bir kısmı eski tarihlidir.</b> Bazı kurum adları ve laboratuvar listeleri değişmiştir. Laboratuvarın sana verdiği yazılı kural bu tablodan önce gelir.</div>
+
+  <h2 id="numune-paket" data-k="Paketleme">Üç katlı paketleme</h2>
+  <p>Kural basittir: tüp kırılsa bile sıvı kutunun dışına çıkmamalıdır.</p>
+  <div class="paket">
+    <svg viewBox="0 0 560 420" role="img" aria-label="Üç katlı paketin kesiti: içte emici kâğıda sarılı tüpler, onları saran burgu kapaklı ikinci kap, iki yanında buz aküleri, dışta sert kutu ve kutunun dışına yapıştırılmış evrak zarfı">
+      <path class="pkk" d="M60 96 20 60M440 96l40-36M60 96h380"/>
+      <rect class="pkd" x="60" y="96" width="380" height="286" rx="4"/>
+      <rect class="pkb" x="76" y="150" width="52" height="214" rx="8"/><rect class="pkb" x="372" y="150" width="52" height="214" rx="8"/>
+      <path class="pkbc" d="M102 176v26M91 182l22 14M113 182l-22 14M398 176v26M387 182l22 14M409 182l-22 14"/>
+      <rect class="pki" x="152" y="142" width="196" height="222" rx="12"/><rect class="pkkp" x="144" y="118" width="212" height="30" rx="6"/><path class="pkkc" d="M168 122v22M192 122v22M216 122v22M240 122v22M264 122v22M288 122v22M312 122v22M336 122v22"/>
+      <rect class="pke" x="176" y="182" width="66" height="166" rx="16"/><rect class="pke" x="258" y="182" width="66" height="166" rx="16"/>
+      <g><rect class="pkt" x="194" y="206" width="30" height="126" rx="13"/><path class="pks" d="M196 262h26v55a13 13 0 0 1-26 0Z"/><rect class="pktk" x="191" y="194" width="36" height="17" rx="3"/><rect class="pktk" x="273" y="194" width="36" height="17" rx="3"/><rect class="pkt" x="276" y="206" width="30" height="126" rx="13"/><path class="pks" d="M278 262h26v55a13 13 0 0 1-26 0Z"/></g>
+      <rect class="pkz" x="440" y="196" width="22" height="116" rx="2"/><path class="pkk" d="M444 214h14M444 230h14M444 246h14M444 262h8"/>
+      <g class="pkno"><path d="M500 356L291 300"/><circle cx="291" cy="300" r="3"/><circle class="yuv" cx="500" cy="356" r="16"/><text x="500" y="362" text-anchor="middle">1</text><path d="M500 392L310 342"/><circle cx="310" cy="342" r="3"/><circle class="yuv" cx="500" cy="392" r="16"/><text x="500" y="398" text-anchor="middle">2</text><path d="M500 126L348 133"/><circle cx="348" cy="133" r="3"/><circle class="yuv" cx="500" cy="126" r="16"/><text x="500" y="132" text-anchor="middle">3</text><path d="M28 250L90 250"/><circle cx="90" cy="250" r="3"/><circle class="yuv" cx="28" cy="250" r="16"/><text x="28" y="256" text-anchor="middle">4</text><path d="M28 396L66 376"/><circle cx="66" cy="376" r="3"/><circle class="yuv" cx="28" cy="396" r="16"/><text x="28" y="402" text-anchor="middle">5</text><path d="M520 254L462 254"/><circle cx="462" cy="254" r="3"/><circle class="yuv" cx="520" cy="254" r="16"/><text x="520" y="260" text-anchor="middle">6</text></g>
+    </svg>
+    <ol class="adimlar">
+      <li><b>Tüp</b><br>Burgu kapaklı, sızdırmaz, etiketli. Enjektör, pamuk tıkaç, flaster olmaz.</li>
+      <li><b>Emici kâğıt</b><br>Her tüp ayrı sarılır. Kâğıt, tüpteki bütün sıvıyı emecek kadar olmalı.</li>
+      <li><b>İkinci kap</b><br>Sağlam, su geçirmez, burgu kapaklı. Tüpler içinde sallanmamalı.</li>
+      <li><b>Buz aküsü</b><br>Yalnız ikinci kap ile dış kutu arasına. İkinci kabın içine, tüpün yanına konmaz.</li>
+      <li><b>Dış kutu</b><br>Sert; bir yüzü en az 10×10 cm. Üstünde UN 3373 işareti, üst yön oku, alıcı ve gönderen.</li>
+      <li><b>Evrak zarfı</b><br>Kutunun dışına yapıştırılır. İstek formu örnekle aynı kaba girmez.</li>
+    </ol>
+  </div>
+  <div class="iki">
+    <div class="kart"><h3>Kapatmadan önce dokuz soru</h3><ul class="isaretli" id="pakListe"></ul><p><button class="dugme ince" data-is="paktemiz">Yeni paket için temizle</button></p></div>
+    <div class="kart"><h3>Hangi sınıf?</h3><p><b>Kategori B (UN 3373).</b> Hastadan alınan kan, sürüntü, dışkı ve balgamın çoğu. Paketleyen kişi yazılı talimatı bilir, form (yönetmelik Ek-6) doldurulur.</p><p><b>Kategori A (UN 2814).</b> Sağlıklı insanı öldürebilen ya da sakat bırakabilen mikroplar ve bunların kültürleri. Yalnız eğitim almış kişi paketler, taşımak için Bakanlık ya da il izni gerekir, postayla gitmez.</p><p><b>Bilmiyorsan:</b> yönetmelik, içeriği belirsiz örneği B sayar. Çok tehlikeli bir mikroptan kuşkulanıyorsan A gibi davran ve önce ili ara.</p><p class="soluk kucuk">Kuru buz kullanılacaksa kutu gaz kaçıracak biçimde bırakılır; ağzı sıkı kapalı kapta patlar.</p></div>
+  </div>
+
+  <h2 id="numune-etiket" data-k="Koli etiketi">Koli etiketi hazırla</h2>
+  <div class="etduzen"><div class="kart" id="etForm">
+      <label>Alıcı laboratuvar ve adresi <textarea id="et_al" rows="3" maxlength="220" placeholder="Laboratuvar adı, birimi, adresi"></textarea></label>
+      <label>Alıcı telefonu <input type="text" id="et_altel" maxlength="40" autocomplete="off"></label>
+      <label>Gönderen kurum ve adresi <textarea id="et_gon" rows="3" maxlength="220" placeholder="Hastane adı, laboratuvar, adres"></textarea></label>
+      <label>Gönderen telefonu (yoldayken ulaşılabilir) <input type="text" id="et_gontel" maxlength="40" autocomplete="off"></label>
+      <label>Taşıma ısısı <select id="et_isi"><option value="soguk">Soğuk zincir, +2…+8 °C</option><option value="oda">Oda ısısı</option><option value="">Yazma</option></select></label>
+      <p class="uyariyazi" id="etHata" role="alert"></p><p><button class="dugme" data-is="etyazdir">Etiketi yazdır</button></p>
+      <p class="soluk kucuk">Bilgiler yalnız bu bilgisayarda kalır, sonraki pakette hazır gelir. Çıktıda elmas işaretin kenarı 50 mm'den büyüktür; yazdırırken "gerçek boyut" seç. Hasta adını etikete yazma. Kategori A paketin etiketi farklıdır, onu ilden iste.</p>
+    </div><div class="eton" id="etOn"></div></div>
+
+  <h2 id="numune-yol" data-k="Yola çıkış">Yola çıkış ve teslim</h2>
+  <ol class="adimlar">
+    <li><b>Önce telefon.</b> Laboratuvara ne gönderdiğini, kaç tüp olduğunu ve varış saatini söyle. Teslim alacak kişinin adını yaz.</li>
+    <li><b>Günü seç.</b> Birçok laboratuvar cuma öğleden sonra ve 16.00'dan sonra örnek almaz. Cuma günü yola çıkacak örnek için hafta sonu nöbetçisini sor.</li>
+    <li><b>Araca yerleştir.</b> Kutu dik durur, sabitlenir, güneş görmez. Vakumlu tüp sistemiyle gönderilmez.</li>
+    <li><b>Tutanakla teslim et.</b> Kurye imzalar, sen saati yazarsın. Kutuyu yalnız görevli alıcıya verir.</li>
+    <li><b>Isıyı yaz.</b> Termometre varsa çıkışta ve varışta okunur. +2 ile +8 dışına çıktıysa laboratuvara söyle.</li>
+    <li><b>Varışı sor.</b> Ulaşınca <a href="#/takip">takipte</a> "Ulaştı"ya bas.</li>
+  </ol>
+  <h3 class="araad">Basılacak belgeler</h3>
+  <p class="czalt"><button class="dugme ince" data-is="belgeac" data-b="tutanak">Örnek teslim tutanağı</button> <button class="dugme ince" data-is="belgeac" data-b="sicaklik">Taşıma sıcaklık kaydı</button> <button class="dugme ince" data-is="nubos">Boş takip listesi</button> <a class="dugme ince" href="#/duvar/paket">Paketleme duvar kartı</a></p>
+  <p class="soluk">İstek formları HSGM'nin sayfasındadır: <a href="https://hsgm.saglik.gov.tr/tr/dokumanlar-mikrobiyoloji/formlar.html" target="_blank" rel="noopener">güncel form listesi</a>. İlin kendi formu varsa onu kullan.</p>
+
+  <h2 id="numune-kaza" data-k="Kırılır, sızarsa">Kap kırılır ya da sızarsa</h2>
+  <div class="iki"><div class="kart"><h3>Yere döküldüyse</h3><ol class="adimlar sik">
+      <li>Herkesi uzaklaştır, kapıyı kapat, uyarı yazısı as.</li>
+      <li>Az miktarda ve düşük riskliyse hemen temizlenir. Yüksek riskliyse (verem kültürü, KKKA kanı gibi) havadaki damlacıkların çökmesi için en az 30 dakika beklenir; havalandırması olmayan odada daha uzun.</li>
+      <li>Önlük, maske, gözlük, çift eldiven giyilir.</li>
+      <li>Çevresinden içeri doğru emici kâğıtla örtülür. Üstüne sıçratmadan 1/10 çamaşır suyu dökülür.</li>
+      <li>En az 20 dakika beklenir. Kâğıt tıbbi atığa, cam kırığı maşayla kesici–delici kutusuna atılır. Elle toplanmaz.</li>
+      <li>Yer bir kez daha 1/10 çamaşır suyuyla silinir, eller yıkanır.</li></ol>
+      <p class="soluk kucuk">Kaynak: HSGM Laboratuvar Güvenliği Rehberi, 2021.</p></div>
+    <div class="kart"><h3>Paket yolda ya da varışta sızmışsa</h3><ol class="adimlar sik"><li>Paket açılmaz, ikinci bir kaba konur, ayrı yerde tutulur.</li><li>Gönderen ve alıcı telefonla aranır; etiketteki numara bunun içindir.</li><li>Dokunan kişilerin adı ve saati yazılır, <a href="#/personel">personel izlemine</a> alınır.</li><li>İl bilgilendirilir. Yeni örnek planlanır.</li><li><a href="#/cizelge/olay">Olay günlüğüne</a> "Aksaklık" olarak eklenir.</li></ol>
+      <h3>Birinin üstüne sıçradıysa</h3><p>Deri su ve sabunla, göz bol suyla yıkanır. Hastanın tanısı, kişinin aşısı ve saat yazılır. <a href="#/personel/igne">İğne batması ve sıçrama adımları</a></p></div></div>
+
+  <h2 id="numune-ret" data-k="Neden reddedilir?">Örnek neden reddedilir?</h2>
+  <div class="tablokap"><table><thead><tr><th>Neden</th><th>Niçin sorun?</th><th>Bir daha olmasın diye</th></tr></thead><tbody id="nmRet"></tbody></table></div>
+  <div class="not ipucu"><b>Ret haberi geldiğinde sırayla:</b> nedenini yazılı iste, hekime söyle, hasta hâlâ yatıyorsa bugün yeniden aldır, takipte yeni satır aç. Aynı neden iki kez çıktıysa o servise kısa eğitim yap.</div>
+</section>
+
+<!-- ======================= POZİTİF SONUÇ ======================= -->
+<section class="sayfa" id="p-pozitif" data-ad="Pozitif sonuç geldi">
+  <h1>Laboratuvar pozitif buldu</h1>
+  <p class="giris">Hastalığı seç, sırayla ara, her adımda "Yapıldı"ya bas. Saatler kendiliğinden yazılır; sonra günlüğe tek dokunuşla geçer.</p>
+  <div id="pzCip"></div>
+  <div class="kart" id="pzAlan"></div>
+  <h2 id="pozitif-duzey">Hangi sonuçta kim, ne kadar hızlı aranır?</h2>
+  <div class="tablokap"><table><thead><tr><th>Hız</th><th>Sonuçlar</th><th>Nasıl?</th></tr></thead><tbody id="pzDuzey"></tbody></table></div>
+  <p class="soluk kucuk">Hız sınıfı, HSGM Mücadele Rehberi 2018 Tablo 2'deki ihbar sütununa göredir; KKKA, şarbon ve mpox'u ben öne aldım. İlin farklı bir listesi varsa onu kullan.</p>
+  <h2 id="pozitif-anlasma">Laboratuvarla baştan anlaş</h2>
+  <ol class="adimlar sik"><li><b>Panik listesi:</b> "Hemen telefon" sonuçları laboratuvar kapısına asılır. <a href="#/duvar/lab">Hazır duvar kartı</a></li><li><b>Günlük liste:</b> diğer pozitifler her gün aynı saatte sana gelir.</li><li><b>Teyit:</b> sonucu söyleyen, karşı tarafa tekrar ettirir ve saati yazar.</li><li><b>Mesai dışı:</b> laboratuvar nöbetçisi kimi arayacağını bilir; numara duvardadır.</li><li><b>Şüpheli sonuç:</b> "ara değer" de söylenir, yeni örnek istenir.</li></ol>
+  <div class="not ornek"><b>Örnek.</b> Cuma 17.20'de laboratuvar kızamık IgM pozitif görür ve pazartesi listesine yazar. Çocuk acilde altı kişiyle iki saat oturmuştur. Pazartesi, aşı için 72 saat dolmuştur. Aynı sonuç 17.25'te telefonla söylenseydi altı kişiden dördüne cumartesi aşı yapılabilirdi. (Uydurma)</div>
+</section>
+
+<!-- ======================= İZOLASYON ======================= -->
+<section class="sayfa" id="p-izolasyon" data-ad="İzolasyon ve koruyucu ekipman">
+  <h1>İzolasyon ve koruyucu ekipman</h1>
+  <p class="giris">Kararı hekim ve enfeksiyon kontrol ekibi verir. Sen doğru önlemin ilk saatte başladığına bakarsın.</p>
+  <h2 id="izolasyon-yol" data-k="Dört önlem">Dört önlem türü</h2>
+  <div class="izgrid" id="izYol"></div>
+  <p class="soluk kucuk">Kapı işaretleri Türkiye'deki hastanelerde kullanılan yaygın işaretlerdir. Hastanenizin kalite birimi başka işaret kullanıyorsa ona uy.</p>
+  <h2 id="izolasyon-hastalik" data-k="Hastalığa göre">Hastalığa göre oda ve maske</h2>
+  <div class="suzgec"><input type="search" id="izAra" placeholder="Hastalık ara" aria-label="İzolasyon tablosunda ara"><span class="sayac" id="izSayac"></span></div>
+  <div class="cipler" id="izCip"></div>
+  <div class="tablokap uzun"><table><thead><tr><th>Hastalık</th><th>Önlem</th><th>Odaya giren ne takar?</th><th>Ne kadar sürer?</th><th>Unutma</th></tr></thead><tbody id="izTablo"></tbody></table></div>
+  <h2 id="izolasyon-sira" data-k="Giyme, çıkarma">Giyme ve çıkarma sırası</h2>
+  <p>Bulaşma çoğu kez çıkarırken olur. Sıra kapının iki yanında asılı olmalı.</p>
+  <h3>Giyerken, odaya girmeden önce</h3><div id="izGiy"></div>
+  <h3>Çıkarırken</h3><div id="izCik"></div>
+  <p class="soluk kucuk">Sıra: HSGM Laboratuvar Güvenliği Rehberi 2021. Maskenin oda dışında çıkarılması ve ayrıntılar üniversite hastanesi talimatlarından. <a href="#/duvar/kke">Duvar kartı olarak yazdır</a></p>
+  <h2 id="izolasyon-kapi" data-k="Kapı kartları">Oda kapısı kartları</h2>
+  <p>Kartta hastalık ve hasta adı bilerek yoktur; kapıdaki tanı, hastanın gizliliğini bozar.</p>
+  <div class="kapilar" id="kpOn"></div>
+  <p><button class="dugme" data-is="kpyazdir">Üç kartı yazdır</button></p>
+  <h2 id="izolasyon-yok" data-k="Oda yoksa">Uygun oda yoksa</h2>
+  <div class="tablokap"><table><thead><tr><th>Durum</th><th>Ne yapılır?</th></tr></thead><tbody>
+    <tr><td><b>Negatif basınçlı oda yok</b></td><td>Kapısı kapanan, penceresi dışarı açılan tek oda. Hastaya cerrahi maske, girene N95. Aynı anda <a href="#/sevk">sevk</a> konuşulur.</td></tr>
+    <tr><td><b>Tek oda yok, damlacık</b></td><td>Yataklar arası en az 1 metre, araya perde. Aynı hastalıktan olanlar bir arada.</td></tr>
+    <tr><td><b>Tek oda yok, temas</b></td><td>Aynı etkeni taşıyan hastalar aynı odaya. Tuvalet ve ölçüm aletleri ayrılır.</td></tr>
+    <tr><td><b>Acilde bekliyor</b></td><td>Maske, ayrı köşe, önce muayene. Adını ve oturduğu saatleri yaz; temaslı listesi buradan çıkar.</td></tr>
+    <tr><td><b>Kızamık ya da suçiçeği hastası çıktı</b></td><td>Kızamıkta oda 2 saat boş kalır, havalandırılır; suçiçeğinde süreyi enfeksiyon kontrol ekibi söyler. Sonra temizlenip kullanılır.</td></tr>
+  </tbody></table></div>
+  <h2 id="izolasyon-hesap" data-k="Ekipman hesabı">Kaç takım ekipman gerekir?</h2>
+  <div class="kart"><div class="czalan" id="izHesap"><label>Hasta sayısı <input type="number" min="0" id="izkHasta" value="1"></label><label>Hasta başına günlük giriş <input type="number" min="0" id="izkGiris" value="12"></label><label>Gün <input type="number" min="0" id="izkGun" value="5"></label><label>Yedek, % <input type="number" min="0" id="izkPay" value="20"></label></div><div id="izkSonuc"></div><p class="soluk kucuk">Kaba hesaptır. N95 aynı kişi tarafından yeniden kullanılıyorsa sayı azalır; kararı enfeksiyon kontrol ekibi verir.</p></div>
+</section>
+
+<!-- ======================= TEMASLI PERSONEL ======================= -->
+<section class="sayfa" id="p-personel" data-ad="Temaslı personel">
+  <h1>Temaslı personel izlemi</h1>
+  <p class="giris">Hastaya korunmadan bakan çalışan, bir sonraki hastayı hasta edebilir. Listeyi ilk gün çıkar, her gün sor, son gün kapat.</p>
+  <div class="not dikkat" id="piOrnekNot" hidden><b>Örnek veri görüyorsun.</b> Uydurma kişilerdir, kaydedilmez. <button class="dugme ince" data-is="piornekkapat">Örneği kapat</button></div>
+  <h2 id="personel-liste" data-k="İzlem listesi">İzlem listesi</h2>
+  <div class="ozetkutular dort" id="piOzet"></div>
+  <div class="kart" id="piForm"><div class="kartbas"><h3 id="piBaslik">Yeni kişi</h3><span class="soluk kucuk">Ad yerine rumuz yaz; rumuzun kime ait olduğu enfeksiyon kontrol ekibinde dursun</span></div>
+    <div class="czalan">
+      <label>Rumuz <input type="text" id="piF_r" maxlength="30" placeholder="H1" autocomplete="off"></label>
+      <label>Birim, görev <input type="text" id="piF_birim" maxlength="60" placeholder="Acil, hemşire" autocomplete="off"></label>
+      <label>Neyle temas etti? <select id="piF_h"></select></label>
+      <label>Son temas günü <input type="date" id="piF_t"></label>
+      <label>Bağışıklığı <select id="piF_asi"></select></label>
+      <label>Kaç gün izlenecek? <input type="number" id="piF_g" min="1" max="365"></label>
+      <label class="genis2">Not <input type="text" id="piF_n" maxlength="200" placeholder="Örnek: maskesiz, 20 dakika" autocomplete="off"></label>
+    </div>
+    <p class="czipucu" id="piIpucu" aria-live="polite"></p><p class="uyariyazi" id="piHata" role="alert"></p>
+    <p><button class="dugme" data-is="piekle" id="piKaydet">Listeye ekle</button> <button class="dugme ince" data-is="pivazgec" id="piVazgec" hidden>Vazgeç</button></p></div>
+  <div id="piTablo"></div>
+  <div class="lejant pilej"><span><i class="kare iyi"></i>Şikâyet yok</span><span><i class="kare var"></i>Şikâyet var</span><span><i class="kare bos"></i>Sorulmamış gün</span><span><i class="kare"></i>Gelecek gün</span></div>
+  <p class="czalt"><button class="dugme ince" data-is="piyazdir">Çizelgeyi yazdır</button> <button class="dugme ince" data-is="pibos">Boş çizelge yazdır</button> <button class="dugme ince" data-is="belgeac" data-b="perizlem">Hekime verilecek liste</button></p>
+  <h2 id="personel-adim" data-k="İlk gün">İlk gün ne yapılır?</h2>
+  <ol class="adimlar">
+    <li><b>Kim temas etti?</b> Hastanın geçtiği yerleri sırala: kayıt, triyaj, muayene, kan alma, görüntüleme, servis, temizlik, laboratuvar, ambulans. Her durakta o saatte çalışanı yaz.</li>
+    <li><b>Korunuyor muydu?</b> Doğru maske ve ekipman takılıysa temaslı sayılmaz. Takılı değildiyse listeye girer.</li>
+    <li><b>Bağışık mı?</b> Aşı kartı, kan testi ya da geçirilmiş hastalık kaydına bak. "Çocukken olmuştum" yetmez. Kayıt <a href="#/asi">yoksa</a> bağışık sayma.</li>
+    <li><b>Aynı gün hekime.</b> Aşı, koruyucu ilaç ve çalışma kısıtı kararını hekim verir. Kızamıkta 72 saat, meningokokta ilk 24 saat önemlidir.</li>
+    <li><b>Her gün sor.</b> Ateş, döküntü, öksürük, ishal. İki dakikalık telefon yeter.</li>
+    <li><b>Kaydı bırak.</b> İzlem bitince listeyi çalışan sağlığı birimine ver.</li>
+  </ol>
+  <h2 id="personel-kural" data-k="Hastalığa göre">Hastalığa göre temas ve çalışma</h2>
+  <div class="tablokap uzun"><table><thead><tr><th>Hastalık</th><th>Temas sayılan</th><th>İzlem</th><th>Bağışık ya da korunmuş değilse</th><th>Personel hastalanırsa</th><th>Dayanak</th></tr></thead><tbody id="prTablo"></tbody></table></div>
+  <div class="not dikkat"><b>Bakanlığın bütün hastalıklar için tek bir "personel kaç gün çalışmaz" tablosunu bulamadım.</b> Süreleri HSGM rehberlerinden ve bir üniversite hastanesinin el kitabından aldım. Raporu hekim yazar, çalışma yerini enfeksiyon kontrol ekibi ve idare düzenler.</div>
+  <h2 id="personel-igne" data-k="İğne battı">İğne battı ya da kan sıçradı</h2>
+  <ol class="adimlar sik"><li><b>Yıka.</b> Deri su ve sabunla, göz ve ağız bol suyla. Yarayı sıkma, emme, kanatma.</li><li><b>Kaynağı yaz.</b> Hangi hasta, hangi iğne, saat kaç. Kaynak hastadan aynı gün HBsAg, anti-HCV ve anti-HIV istenir.</li><li><b>Hekime git, bekletme.</b> HIV riskinde ilaç ilk saatlerde başlar; hepatit B'de aşı ve immünglobulin tercihen 24 saat içinde.</li><li><b>Bildir.</b> Çalışan sağlığı birimine ve hastanenin kesici–delici yaralanma formuna.</li><li><b>Testleri izle.</b> İlk gün, 6. hafta, 12. hafta ve 6. ay.</li></ol>
+</section>
+
+<!-- ======================= SEVK ======================= -->
+<section class="sayfa" id="p-sevk" data-ad="Bulaşıcı hastanın sevki">
+  <h1>Bulaşıcı hastanın sevki</h1>
+  <p class="giris">Karşı taraf bilmeden gönderilen hasta, ambulansta ve ikinci hastanede yeni temaslılar oluşturur.</p>
+  <h2 id="sevk-metin" data-k="Telefon metni">112'ye ve karşı hastaneye ne söylenir?</h2>
+  <div class="iki genis-sol"><div class="kart" id="svForm"><div class="czalan svalan">
+      <label>Hastalık <select id="svH"></select></label><label>Vaka <select id="svTip"><option value="şüpheli">Şüpheli</option><option value="olası">Olası</option><option value="kesin">Kesin</option></select></label>
+      <label>Yaş <input type="text" id="svYas" maxlength="12" placeholder="34" autocomplete="off"></label><label>Örnek <select id="svOrnek"><option value="alındı, sonucu bekleniyor.">Alındı, sonuç bekleniyor</option><option value="alınmadı, sizde alınacak.">Alınmadı</option><option value="sonuçlandı, epikrizde yazılı.">Sonuçlandı</option></select></label>
+      <label class="genis2">Durumu <input type="text" id="svDurum" maxlength="120" placeholder="Bilinç açık, oksijen alıyor, tansiyon 100/60" autocomplete="off"></label>
+      <label class="genis2">Sevk nedeni <input type="text" id="svNeden" maxlength="120" placeholder="Negatif basınçlı oda ve yoğun bakım gerekiyor" autocomplete="off"></label>
+    </div><pre class="cikti" id="svMetin" tabindex="0"></pre><p class="czalt"><button class="dugme" data-is="svkopya">Metni kopyala</button> <button class="dugme ince" data-is="svbelge">Sevk bilgi formu</button></p><p class="soluk kucuk">Yazdıkların kaydedilmez. Hasta adı ve kimliği telefonda yalnız görevliye söylenir.</p></div>
+    <div class="kart" id="svOzel"></div></div>
+  <h2 id="sevk-once" data-k="Çıkmadan önce">Hasta çıkmadan önce</h2>
+  <ol class="adimlar">
+    <li><b>Kabul al.</b> Karşı hastanenin hekimiyle konuşulur. İzolasyon odası var mı, hangi kapıdan girecek, kim karşılayacak?</li>
+    <li><b>112'ye önlemi söyle.</b> "Bulaşıcı hasta" yetmez. Maske türünü, eldiven ve önlük gerekip gerekmediğini söyle.</li>
+    <li><b>Hastayı hazırla.</b> Solunumu elveriyorsa cerrahi maske, açık yarası örtülü, temiz çarşaf. Bekleme salonundan değil, en kısa yoldan çıkar.</li>
+    <li><b>Kâğıdı ver.</b> Epikriz, aşı bilgisi, alınan örnek ve gittiği laboratuvar, bildirimin yapıldığı saat.</li>
+    <li><b>Bildirimi yap.</b> Tanıyı ya da şüpheyi koyan hekim bildirir. Sevk, bildirimi karşı tarafa devretmez.</li>
+    <li><b>İlçeye söyle.</b> Özellikli hastalıkta ilçe, hastanın nereye gittiğini bilmelidir.</li>
+  </ol>
+  <h2 id="sevk-sonra" data-k="Çıktıktan sonra">Hasta çıktıktan sonra</h2>
+  <ul class="liste"><li>Oda hastalığa göre boş bekletilir ve silinir. Kızamıkta 2 saat.</li><li>Ambulans ekibi hangi ekipmanla çalıştı, sorulur. Korunmasız temas varsa <a href="#/personel">izlem listesine</a> girer; ambulans temizliği 112'nin işidir ama tanı onlara söylenmezse yapılmaz.</li><li>Örnek sonucu gelince karşı hastaneye ve ilçeye telefonla söylenir. En sık unutulan adım budur.</li><li>Bildirimde vaka tipi değişecekse kimin değiştireceği konuşulur: bildirimi yapan hekim.</li><li><a href="#/cizelge">Çizelgeye</a> "sevk edildi" notu düşülür, sonucu bekleyen satır açık kalır.</li></ul>
+  <div class="not acil"><b>Sevki geciktirme.</b> Menenjit, kan zehirlenmesi, ağır kanama ya da solunum sıkıntısında izolasyon hazırlığı nakli bekletmez. Antibiyotik ve destek tedavisi hekim kararıyla çıkmadan başlar.</div>
+</section>
+
+<!-- ======================= MEVSİM ======================= -->
+<section class="sayfa" id="p-mevsim" data-ad="Mevsim takvimi">
+  <h1>Mevsim takvimi</h1>
+  <p class="giris">Hangi hastalık hangi ay artar, bir ay önceden ne hazırlanır? Ay adına dokun.</p>
+  <div class="tablokap"><table class="mvtablo" id="mvTablo"></table></div>
+  <div class="lejant mvlej"><span><i class="mv0"></i>Olağan</span><span><i class="mv1"></i>Artabilir</span><span><i class="mv2"></i>En yoğun</span></div>
+  <div class="kart" id="mvAy"></div>
+  <h2 id="mevsim-donem">Tarihi her yıl değişen dönemler</h2>
+  <div class="tablokap"><table><thead><tr><th>Dönem</th><th>Neye dikkat?</th><th>Bir hafta önce</th></tr></thead><tbody>
+    <tr><td><b>Kurban Bayramı</b></td><td>Şarbon, KKKA, bruselloz, bıçak yaralanması ve tetanoz</td><td>Acile "hayvan kesti mi, hayvan hasta mıydı?" sorusunu hatırlat</td></tr>
+    <tr><td><b>Ramazan ve toplu iftar</b></td><td>Gıda zehirlenmesi kümelenmesi, akşam saatinde yoğunluk</td><td>Akşam nöbetçisine ishal kartını göster</td></tr>
+    <tr><td><b>Hac ve umre dönüşü</b></td><td>Meningokok, grip, solunum yolu hastalıkları</td><td>Ateşli hastaya "son iki haftada yolculuk var mı?" sorulsun</td></tr>
+    <tr><td><b>Okul açılışı ve ikinci dönem</b></td><td>Suçiçeği, ishal, hepatit A</td><td>Okul adını muayene notuna yazdır</td></tr>
+    <tr><td><b>Mevsimlik tarım işçileri gelince</b></td><td>İshal, aşısız çocuk, sıtma, kuduz riskli temas</td><td>İlçeye çadır alanlarının suyunu ve aşı planını sor</td></tr>
+    <tr><td><b>Sel, su kesintisi, deprem</b></td><td>İshal, hepatit A, solunum yolu hastalıkları</td><td>İlçenin acil durum formunu ve telefonunu hazır tut</td></tr>
+  </tbody></table></div>
+  <div class="not dikkat"><b>Bu tablo yaklaşıktır.</b> Türkiye geneli ve genel tıbbi bilgiye göre hazırladım; resmî bir çizelge değildir. Kendi ilçenin mevsimini <a href="#/raporlar/tarif">Hastalık Raporları'nda</a> son üç yılı ay ay açarak gör. İkisi farklıysa kendi sayın doğrudur.</div>
+</section>

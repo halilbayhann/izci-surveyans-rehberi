@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# metinde geçmemesi gereken kişi ve kurum adları, yalnız bu bilgisayarda
+test/yerel-adlar.txt
+# rehberden alınan yedekler ve indirilen listeler
+izci-rehberi-yedek-*.json
+*.csv

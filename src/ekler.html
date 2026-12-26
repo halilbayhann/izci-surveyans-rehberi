@@ -1,0 +1,193 @@
+<!-- ======================= HASTALIK RAPORLARI ======================= -->
+<section class="sayfa" id="p-raporlar" data-ad="Hastalık Raporları">
+  <h1>Hastalık Raporları ekranı</h1>
+  <p class="giris">İZCİ → Raporlar → Hastalık Raporları. "Bu dönem kaç vaka oldu, nerede, kimde?" sorusunun yanıtı buradadır.</p>
+
+  <h2 id="raporlar-gerek" data-k="Senin işin mi?">Bu ekran senin işin mi?</h2>
+  <div class="kart vurgulu"><p><b>Evet, ama her gün değil.</b> Günlük işin açık bildirimler listesindedir. Bu ekranı biri sayı istediğinde, altı aylık raporu yazarken ve "olağandan fazla mı?" diye merak ettiğinde açarsın. Bakanlığın sunumu da gerçek vaka sayısının buradan alınacağını yazar; SİNA kişileri tekilleştirmez.</p></div>
+  <div class="tablokap"><table><thead><tr><th>Sorun</th><th>Doğru ekran</th><th>Neden orası?</th></tr></thead><tbody>
+    <tr><td>Bu ay kaç suçiçeği vakamız oldu?</td><td><b>Hastalık Raporları</b></td><td>Tekilleştirilmiş vaka sayısı</td></tr>
+    <tr><td>Altı aylık rapora ne yazacağım?</td><td><b>Hastalık Raporları</b></td><td>Hastalık, ay ve vaka tipi tek tabloda</td></tr>
+    <tr><td>Rotavirüs geçen yıla göre arttı mı?</td><td><b>Hastalık Raporları</b></td><td>Laboratuvar etkenleri de bu listede</td></tr>
+    <tr><td>Bugün beni bekleyen iş ne?</td><td>Bildirimler → Açık</td><td>Raporda yapılacak iş görünmez</td></tr>
+    <tr><td>Dün gönderdiğim bildirim gitti mi?</td><td>E-Nabız'a Gönderilmiş Bildirimler</td><td>Tek tek kayıt ve SYS numarası oradadır</td></tr>
+    <tr><td>Sinyal var mı?</td><td>Raporlar → Analiz Raporları</td><td>C1–C4 hesabı orada yapılır</td></tr>
+    <tr><td>Kaçı 6 saatte gitti?</td><td>Bildirim Zamanındalık Raporu</td><td>Süre bu raporda yoktur</td></tr>
+    <tr><td>Hastaların kaçı yattı, kaçı aşısızdı?</td><td>Raporlar → Form Raporlama</td><td>Bu bilgiler inceleme formundadır</td></tr>
+  </tbody></table></div>
+
+  <h2 id="raporlar-adim" data-k="Adımlar">Adım adım rapor alma</h2>
+  <p>Ekranın kendi başlığı "Bulaşıcı Hastalıklar Dinamik Özet Rapor"dur. Yukarıdan aşağı yedi adım vardır; numaralar aşağıdaki alıştırma ekranıyla aynıdır.</p>
+  <ol class="adimlar">
+    <li><b>Muayene Zamanı'nı seç.</b> İlk açılışta yalnız <b>bugün</b> seçilidir. Seçenekler: Bugün, Dün, Son 7 Gün, Son 30 Gün, Bu Ay, Geçen Ay, Bu Yıl, Geçen Yıl, Tüm Data, Özel Tarih Aralığı.</li>
+    <li><b>Hastalığı seç.</b> Liste üç başlıktır: Bulaşıcı Hastalıklar, Sendromikler, Manuel Veri. Aynı ad birkaç kez geçebilir; <a href="#/raporlar/liste">farkları aşağıda</a>.</li>
+    <li><b>Rapor türünü seç.</b> "Satır, sütunları ve gösterim şeklini kendim belirlemek istiyorum" dersen tabloyu sen kurarsın. Hazır tablolar da vardır: ilçe sayıları, vaka tipi, yaş grubu, yaş ve cinsiyet, yıl ve vaka tipi, yıl–ay–vaka tipi.</li>
+    <li><b>İl ve ilçeyi seç ya da boş bırak.</b> Boş bırakırsan yetkili olduğun yerlerin tümü gelir. Yetkin dışındaki yerin sayısını göremezsin.</li>
+    <li><b>Tabloda istediğin bilgilerin düğmesine bas.</b> Kırmızı ✕ "tabloda yok", mavi ✓ "tabloya girecek" demektir. Düğmeler hastalığa göre değişir.</li>
+    <li><b>Tamam'a bas.</b> Uzun tarih aralığında bekleyebilir. Seçimi her değiştirdiğinde yeniden Tamam gerekir.</li>
+    <li><b>Tabloyu düzenle.</b> Seçtiğin bilgiler kutucuk olarak gelir. Sola bırakırsan satır, üste bırakırsan sütun olur. Kutucuğun ▾ işareti süzer; örneğin yalnız "Kesin" vakaları bırakır. Sol üstteki listeden Tablo, Sıcaklık Haritası ya da "Excel Olarak Kaydet" seçilir.</li>
+  </ol>
+
+  <h2 id="raporlar-deneme" data-k="Alıştırma">Alıştırma ekranı</h2>
+  <p>Gerçek ekranın sırasını izler, ama bütün sayılar uydurmadır. Yanlış basmaktan çekinme. Gerçek ekranda kutucukları fareyle sürüklersin; burada "Sütuna" ve "Satıra" düğmeleri aynı işi yapar.</p>
+  <div class="ekran" id="rpAlan"><div class="ekranbas">Bulaşıcı Hastalıklar Dinamik Özet Rapor <span>alıştırma, uydurma veri</span></div>
+    <div class="rpform">
+      <label><span><i class="no">1</i>Muayene Zamanı</span><select id="rpZaman"></select></label>
+      <label><span><i class="no">2</i>Hastalık</span><select id="rpHastalik"></select></label>
+      <label><span><i class="no">3</i>Rapor türü</span><select id="rpTur"></select></label>
+      <label><span><i class="no">4</i>İl / İlçe</span><input type="text" value="Yetkili olduğun yerlerin tümü" readonly></label>
+    </div>
+    <div class="rpblok"><p class="rpetiket"><i class="no">5</i>Tabloya girecek bilgiler</p><div class="rpdugmeler" id="rpDugme"></div></div>
+    <div class="rpblok rptamam"><i class="no">6</i><button class="dugme" data-rptamam="1">Tamam</button><span class="uyariyazi" id="rpUyari" aria-live="polite"></span></div>
+    <div class="rpblok"><p class="rpetiket"><i class="no">7</i>Sonuç <span class="soluk" id="rpOzet"></span></p><div class="cipler" id="rpGoster"></div><div class="rpyer" id="rpYerlesim"></div><div id="rpSonuc" aria-live="polite"></div></div>
+  </div>
+  <div class="kart"><h3>Kendini dene</h3><p class="soluk">Üçünde de zaman "Bu Yıl". Önce ekranda bul, sonra cevaba bak.</p><ol class="liste" id="rpSoru"></ol></div>
+
+  <h2 id="raporlar-tarif" data-k="Hazır tarifler">Altı hazır tarif</h2>
+  <div class="iki tarifler" id="rpTarif"></div>
+
+  <h2 id="raporlar-liste" data-k="Aynı ad">Hastalık listesinde aynı ad neden birkaç kez var?</h2>
+  <div class="tablokap"><table><thead><tr><th>Listede görünen</th><th>Nereden gelir?</th><th>Ne zaman seçersin?</th></tr></thead><tbody>
+    <tr><td><b>Suçiçeği, Kızamık, Hepatit A…</b></td><td>Hekimin bildirimi (paket 214)</td><td>Olağan vaka sayısı için</td></tr>
+    <tr><td><b>Kronik Hepatit B, Kronik Hepatit C</b></td><td>Muayene kaydından kendiliğinden</td><td>Taşıyıcı ve hasta yükü için. "Hepatit B" ayrı satırdır, akut olanı gösterir</td></tr>
+    <tr><td><b>(Enf.Etk) …</b><br>12 satır, Rotavirus dahil</td><td>Laboratuvarın elektronik etken bildirimi</td><td>2023 ve sonrası</td></tr>
+    <tr><td><b>14D_ …</b><br>12 satır, 14D_Rotavirus dahil</td><td>Eski kâğıt Form 014-D kayıtları</td><td>Yalnız geçmiş yıllar için</td></tr>
+    <tr><td><b>Kuduz Riskli Temas</b> ve <b>(Veri Seti)</b></td><td>Eski bildirim paketi ve 2021 sonrasının ayrı ekranı</td><td>Bugünkü sayı için hangisinin esas olduğunu ile sor</td></tr>
+    <tr><td><b>Sendromikler</b><br>ABE, Grip Benzeri Hastalık, Makülopapüler…</td><td>Tanı kodu gruplarının sayımı, vaka değil başvuru</td><td>Artış ve mevsim karşılaştırması için</td></tr>
+    <tr><td><b>Manuel Veri</b><br>Günlük İzlem Formu</td><td>Olağanüstü durumda elle girilen toplu sayı</td><td>Yalnız öyle bir dönemi incelerken</td></tr>
+    <tr><td><b>Test hastalık, TEST-19</b></td><td>Deneme satırları</td><td>Seçme</td></tr>
+  </tbody></table></div>
+  <div class="iki">
+    <div class="kart"><h3>Rotavirüs</h3><p>Hekim bildirim ekranı doldurmaz; test pozitif çıkınca laboratuvar uzmanı bildirir. Bugünün sayısı için <b>(Enf.Etk) Rotavirus</b> satırını seç.</p><a class="dugme ince" href="#/hastaliklar/rotavirus">Ayrıntılı kart</a></div>
+    <div class="kart"><h3>Kronik hepatit B</h3><p>Bildirim paketi gönderilmez, İZCİ muayene kaydından çeker ve zamanındalığa katmaz. Akut hepatit B ile toplanmaz.</p><a class="dugme ince" href="#/hastaliklar/hepatitbk">Ayrıntılı kart</a></div>
+  </div>
+
+  <h2 id="raporlar-dugme" data-k="Düğmeler">Düğmeler ne işe yarar?</h2>
+  <div class="tablokap"><table><thead><tr><th>Düğme</th><th>Tabloya ne ekler?</th><th>Ne zaman işine yarar?</th></tr></thead><tbody>
+    <tr><td><b>Mahalle, CSBM</b></td><td>Adres; CSBM cadde ve sokağa kadar iner</td><td>Kümelenme ararken. Sokak düzeyini kimseyle paylaşma</td></tr>
+    <tr><td><b>Vaka tipi</b></td><td>Şüpheli, olası, kesin</td><td>Rapora hangi sayıyı yazdığını belli etmek için her zaman</td></tr>
+    <tr><td><b>Icd10</b></td><td>Girilen tanı kodu</td><td>Yanlış kodları yakalamak için</td></tr>
+    <tr><td><b>Klinik/Birim, Kurum, Kurum basamağı</b></td><td>Vakayı kimin gördüğü</td><td>Hangi poliklinikten az bildirim geliyor?</td></tr>
+    <tr><td><b>Cinsiyet, Yaş, Yaş grubu</b></td><td>Kişi özellikleri</td><td>Beklenmeyen yaşta artış var mı?</td></tr>
+    <tr><td><b>Uyruk, Göçmenlik Statüsü</b></td><td>Kişi özellikleri</td><td>Yalnız gerekçeli istekte</td></tr>
+    <tr><td><b>Ölüm Durumu, Ölüm (ÖBS)</b></td><td>Ölüm kaydı ve nedeni</td><td>Ağır seyreden hastalıklarda</td></tr>
+    <tr><td><b>Yıl, ay, Hafta Numarası, gün</b></td><td>Zaman</td><td>Mevsim ve artış karşılaştırmasında</td></tr>
+    <tr><td><b>Poliklinik Sayısı</b></td><td>Adına göre toplam muayene sayısı</td><td>Vaka artışı yalnız başvuru artışından mı, anlamak için</td></tr>
+    <tr><td><b>Yara Bakımı, Profilaksi Durumu, Tetanoz Profilaksisi, Kuduz Antiserumu, Riskli Temas Tipi, Sebep Olan Hayvan</b></td><td>Yalnız kuduz riskli temasta çıkar</td><td>Yarım kalan aşı ve hayvan dağılımı</td></tr>
+  </tbody></table></div>
+
+  <h2 id="raporlar-gosterim" data-k="Gösterim">Sonucu nasıl göstereyim?</h2>
+  <div class="tablokap"><table><thead><tr><th>Seçenek</th><th>Ne yapar?</th></tr></thead><tbody>
+    <tr><td><b>Tablo</b></td><td>Düz sayı. Rapora bu girer</td></tr>
+    <tr><td><b>Tablo Çubuk Grafiği</b></td><td>Her hücreye küçük çubuk koyar; ayları karşılaştırmak kolaylaşır</td></tr>
+    <tr><td><b>Sıcaklık Haritası</b> (satır ya da sütun içinde de)</td><td>Büyük sayıyı koyu boyar; toplanan mahalleyi hemen gösterir</td></tr>
+    <tr><td><b>Akordiyon Tablo</b></td><td>İlçeye basınca altında mahalleler açılır</td></tr>
+    <tr><td><b>Excel Kopyala-Yapıştır, Excel Olarak Kaydet</b></td><td>Tabloyu dışarı alır</td></tr>
+  </tbody></table></div>
+  <p>↕ ve ↔ okları büyükten küçüğe sıralar. "Vaka Sayısı" yazan kutu, tablonun neyi saydığını gösterir.</p>
+
+  <h2 id="raporlar-hata" data-k="Takılınca">Takıldığında</h2>
+  <div class="tablokap"><table><thead><tr><th>Ne oluyor?</th><th>Büyük olasılıkla neden</th><th>Ne yaparsın?</th></tr></thead><tbody>
+    <tr><td>Rapor boş</td><td>Muayene Zamanı "Bugün" kalmış</td><td>Tarihi genişlet, Tamam'a yeniden bas</td></tr>
+    <tr><td>Sayı eski rapordan farklı</td><td>Vaka sonradan silinmiş, tekilleşmiş ya da vaka tipi değişmiş</td><td>Rapora aldığın günü yaz: "26.12.2026 itibarıyla"</td></tr>
+    <tr><td>2020 öncesi eksik</td><td>O yılların resmî sayısı TSİM'dedir. İZCİ Şubat 2019'da açıldı, 2019'da ikisi birlikte yürüdü</td><td>Eski yıl için TSİM sayısını ilden iste</td></tr>
+    <tr><td>İshal sayısı Şubat 2023'te birden artmış</td><td>14.02.2023'e kadar yalnız hastane acilleri, sonra bütün basamaklar sayılıyor</td><td>Karşılaştırırken Klinik/Birim'den yalnız acili al</td></tr>
+    <tr><td>Raporla sinyal grafiği tutmuyor</td><td>Rapor bütün birimleri, grafik yalnız acili sayar</td><td>İkisini aynı kapsamla karşılaştır</td></tr>
+    <tr><td>HBYS sayısıyla tutmuyor</td><td>İZCİ hastanın adresine göre dağıtır, aynı vakayı tekler</td><td><a href="#/sorunlar/sayilar">Sayılar tutmuyor</a> adımlarını izle</td></tr>
+    <tr><td>Menüde bu sayfa yok</td><td>Yetki verilmemiş</td><td>İl İZCİ kullanıcı yöneticisinden iste</td></tr>
+  </tbody></table></div>
+
+  <h2 id="raporlar-form" data-k="Form Raporlama">Form Raporlama ile farkı</h2>
+  <p>Hastalık Raporları <b>vakayı</b> sayar. "Raporlar → Form Raporlama" ise doldurulan inceleme formlarının <b>yanıtlarını</b> döker: kaç hasta yattı, hangi suyu içti, kaçı aşısızdı? Tarih, hastalık, form ve il/ilçe seçilir, Tamam'a basılır; birkaç dakika sürebilir. Bir seferde en çok iki üç soru koy. Bakanlık bu ekranın uzmanlık istediğini ve az kişiye yetki verildiğini yazıyor; sende yoksa eksiklik değildir, veriyi ilden iste.</p>
+
+  <h2 id="raporlar-paylasim" data-k="Paylaşmadan önce">Raporu birine vermeden önce</h2>
+  <ul class="liste"><li><b>Altına üç şey yaz:</b> tarih aralığı, vaka tipi, raporu aldığın gün. Yoksa bir ay sonra kimse hangi sayı olduğunu bilemez.</li><li><b>Küçük sayı kişiyi ele verir.</b> "X köyü, 15–44 yaş, kadın, 1 vaka" yazan satır isim yazmaktan farksızdır. Köy adını çıkar ya da yaş gruplarını birleştir.</li><li><b>Basına, muhtara, okula sayı verme.</b> İl Sağlık Müdürlüğü'ne yönlendir.</li><li>Excel dosyasını ortak bilgisayarda bırakma, kişisel e-postayla gönderme.</li></ul>
+  <p class="soluk kucuk">Seçim ekranını 26.12.2026'da hastane kullanıcısıyla gördüm. Sonuç tablosunu canlı açmadım; Bakanlığın 09.12.2025 tarihli sunumundaki ve İZCİ kılavuzundaki ekran görüntülerinden anlattım. "Enf.Etk" ve "14D" açıklamasını adlardan ve geçiş tarihlerinden çıkardım. Resmî anlatım: İZCİ → Yardım → Videolar, "Raporlama Sayfaları Kullanım Videosu".</p>
+</section>
+
+<!-- ======================= BİLDİRİM ÇİZELGESİ ======================= -->
+<section class="sayfa" id="p-cizelge" data-ad="Bildirim çizelgesi">
+  <h1>Bildirim takip çizelgesi</h1>
+  <p class="giris">Gelen her vakayı bir satır yaz. Süreyi hesaplar, bekleyeni ve kümelenmeyi gösterir, altı aylık raporu doldurur.</p>
+  <div class="not"><b>Hasta adı, T.C. kimlik no, protokol ve telefon yazma.</b> Kayıtlar yalnız bu tarayıcıda durur; internete gitmez, başka bilgisayarda görünmez. Resmî kayıt HBYS ve İZCİ'dedir. Haftada bir <a href="#/defter">yedek al</a>.</div>
+  <div class="not dikkat" id="czOrnekNot" hidden><b>Örnek veri görüyorsun.</b> Hepsi uydurma, kaydedilmez. <button class="dugme ince" data-is="czornekkapat">Örneği kapat</button></div>
+
+  <h2 id="cizelge-yeni">Vaka yaz</h2>
+  <div class="kart" id="czForm"><h3 id="czBaslik">Yeni kayıt</h3>
+    <div class="czalan">
+      <label class="genis2">Hastalık <select id="czF_h"></select></label>
+      <label>Vaka tipi <select id="czF_tip"></select></label>
+      <label>Tanı zamanı <input type="datetime-local" id="czF_t"></label>
+      <label>Bildirim gitti <span class="yanyana"><input type="datetime-local" id="czF_b"><button class="dugme ince" data-simdi="czF_b">Şimdi</button></span></label>
+      <label>Telefonla arandı <span class="yanyana"><input type="datetime-local" id="czF_i"><button class="dugme ince" data-simdi="czF_i">Şimdi</button></span></label>
+      <label>Birim <input type="text" id="czF_birim" maxlength="60" placeholder="Acil, Çocuk…" autocomplete="off"></label>
+      <label>Köy, mahalle, okul <input type="text" id="czF_yer" maxlength="60" placeholder="Kümelenmeyi buradan bulur" autocomplete="off"></label>
+      <label>İnceleme formu <select id="czF_f"></select></label>
+      <label>Sonuç <select id="czF_s"></select></label>
+      <label class="genis2">Not <input type="text" id="czF_n" maxlength="200" placeholder="Örnek: hekim belirti tarihini boş bırakmış" autocomplete="off"></label>
+    </div>
+    <p class="czipucu" id="czIpucu" aria-live="polite"></p><p class="uyariyazi" id="czHata" role="alert"></p>
+    <p><button class="dugme" data-is="czekle" id="czKaydet">Çizelgeye ekle</button> <button class="dugme ince" data-is="czvazgec" id="czVazgec" hidden>Vazgeç</button></p>
+  </div>
+
+  <h2 id="cizelge-kayitlar">Kayıtlar</h2>
+  <div class="suzgec" id="czSuzgec"></div>
+  <div class="ozetkutular" id="czOzet"></div>
+  <div id="czKume"></div>
+  <div id="czTablo"></div>
+  <p class="czalt"><button class="dugme ince" data-is="czyazdir">Yazdır ya da PDF yap</button> <button class="dugme ince" data-is="czcsv">Excel için indir</button> <button class="dugme ince" data-is="czbos">Elle doldurmak için boş çizelge</button> <button class="dugme ince" data-is="devirnotu">Devir notu hazırla</button></p>
+  <div class="kart"><h3>Hastalığa göre vaka</h3><div id="czGrafik"></div></div>
+
+  <h2 id="cizelge-olay">Olay günlüğü</h2>
+  <p>Tek vakaya bağlı olmayan işler: sinyal, kümelenme, pozitif sonuç aramaları, sıfır vaka bildirimi, eğitim, sistem arızası. Altı aylık rapora kendiliğinden girer.</p>
+  <div class="kart" id="czOlayForm"><div class="czalan"><label>Gün <input type="date" id="czO_t"></label><label>Tür <select id="czO_tur"></select></label><label class="genis2">Ne oldu? <input type="text" id="czO_m" maxlength="300" placeholder="Örnek: ABE, C4, 19 vaka" autocomplete="off"></label><label class="genis4">Ne yapıldı, sonuç <input type="text" id="czO_s" maxlength="300" placeholder="Örnek: ilçe arandı, su örneği alındı" autocomplete="off"></label></div><p class="uyariyazi" id="czOHata" role="alert"></p><p><button class="dugme" data-is="czolay">Günlüğe ekle</button></p></div>
+  <div id="czOlayTablo"></div>
+
+  <h2 id="cizelge-rapor" data-k="Altı aylık rapor">Altı aylık raporu doldur</h2>
+  <div class="kart"><div class="alanlar"><label>Dönem <select id="czRaporSec"></select></label></div><div id="czRaporOn"></div>
+    <p><button class="dugme" data-is="czrapor">Rapor taslağını hazırla</button></p><p class="soluk kucuk">Sayılar, zamanındalık, ihbarlar ve olaylar yazılır. Bildirim oranını SİNA'dan, resmî vaka sayısını <a href="#/raporlar">Hastalık Raporları</a> ekranından alıp karşılaştır; çizelgeye yazmadığın vaka rapora da girmez.</p></div>
+
+  <details><summary>Süreler nasıl hesaplanıyor?</summary><div><ul class="liste sik"><li>Süre, tanı zamanından bildirimin gittiği saate kadardır. İlk 6 saat hedef, 24 saat yasal sınırdır.</li><li>Kuduz riskli temas, kronik hepatit B ve C ile sendromlar hesaba girmez. Rotavirüs ve norovirüs gibi laboratuvar etkenlerini de ben dışarıda bıraktım; onları hekim bildirmez.</li><li>Hatalı ve mükerrer kayıtlar vaka sayısına girmez, ama zamanındalıkta kalır. İZCİ de böyle yapar.</li><li>Kümelenme uyarısı, aynı hastalık ve aynı yer 21 gün içinde en az iki kez yazılınca çıkar. Yeri her seferinde aynı yaz.</li></ul></div></details>
+</section>
+
+<!-- ======================= HEKİM SUNUMU ======================= -->
+<section class="sayfa" id="p-sunum" data-ad="Hekim sunumu">
+  <h1>Hekim sunumu</h1>
+  <p class="giris">On dakikalık, 14 slaytlık hazır anlatım. Ne söyleyeceğin her slaytın altında yazıyor.</p>
+  <h2 id="sunum-izle">Slaytlar</h2>
+  <div class="sahne" id="snSahne" tabindex="0" role="group" aria-label="Sunum. Sağ ve sol ok tuşlarıyla ilerle.">
+    <div id="snSlayt" aria-live="polite"></div>
+    <div class="sncubuk"><button class="dugme ince" data-sn="-1">Önceki</button><span class="sayac" id="snSayac"></span><button class="dugme ince" data-sn="1">Sonraki</button><span class="sayac" id="snSure"></span><button class="dugme ince yalniztam" data-is="snnot">Not</button><button class="dugme ince yalniztam" data-is="snkapat">Kapat</button></div>
+    <div class="snnot" id="snNot"></div>
+  </div>
+  <p class="czalt"><button class="dugme" data-is="snac">Tam ekran sun</button> <button class="dugme ince" data-is="snpdf">Slaytları PDF yap</button> <button class="dugme ince" data-is="snnotpdf">Notlarımı yazdır</button> <button class="dugme ince" data-is="snliste">Katılım listesi</button></p>
+  <p class="soluk kucuk">Tam ekranda: sağ ve sol ok ya da boşluk tuşu ilerletir, N notu açar, Esc kapatır. Salon perdesine bağlıysan notu önceden yazdır; N tuşu notu perdede de gösterir.</p>
+  <h2 id="sunum-tumu">Bütün slaytlar</h2>
+  <div class="snliste" id="snListe"></div>
+  <h2 id="sunum-hazirlik" data-k="Önce ve sonra">Sunumdan önce ve sonra</h2>
+  <ol class="adimlar">
+    <li><b>Bilgilerini yaz.</b> Hastane adı, senin ve yedeğinin telefonu <a href="#/yonerge/belgeler">Hazır belgeler</a> bölümünden, ilçe telefonu <a href="#/defter">Telefon ve notlar</a> sayfasından gelir. Boş kalan telefon slaytta köşeli parantezle görünür, boş kalan ad hiç yazılmaz.</li>
+    <li><b>Zamanı seç.</b> Hekimlerin zaten toplandığı bir an: vizit sonrası, nöbet devri, aylık toplantı. Ayrı toplantı çağırırsan kimse gelmez.</li>
+    <li><b>Kendi hastanenden bir sayı ekle.</b> "Geçen ay 41 bildirimin 9'unda belirti tarihi boştu" cümlesi bütün slaytlardan etkilidir. Kişi ve hekim adı verme.</li>
+    <li><b>İmza al.</b> Katılım listesini dolaştır, klasöre koy; Yönerge personele eğitim verilmesini istiyor (m.7/ü).</li>
+    <li><b>Çizelgeye yaz.</b> <a href="#/cizelge/olay">Olay günlüğüne</a> "Eğitim" olarak ekle, altı aylık rapora kendiliğinden girer.</li>
+    <li><b>Duvar kartlarını as.</b> Sunum unutulur, kapıdaki kart kalır.</li>
+  </ol>
+  <details><summary>Hekimlerin sık itirazları ve kısa yanıtlar</summary><div><dl class="sozluk"><div><dt>"Zamanım yok."</dt><dd>Üç alan var, bir dakika sürer. Eksik kalınca iki kez uğraşıyorsunuz.</dd></div><div><dt>"Emin değilim, sonucu bekleyeyim."</dt><dd>Şüpheli seçeneği bunun için. Sonuç negatifse kapatılır.</dd></div><div><dt>"Zaten hastayı sevk ettim."</dt><dd>Tanıyı koyan hekim bildirir. Sevk edilen yerin bildirip bildirmediğini bilemeyiz.</dd></div><div><dt>"Laboratuvar bildirmiyor mu?"</dt><dd>Laboratuvar etkeni bildirir, siz vakayı. İkisi ayrı kayıttır.</dd></div><div><dt>"Ekran işimi durduruyor."</dt><dd>Hangi saatte, hangi uyarıyla durduğunu yazın, firmaya ben ileteyim.</dd></div><div><dt>"Hastam duyulmasını istemiyor."</dt><dd>Bildirim yasal zorunluluktur, yalnız görevliler görür. İşyerine ya da okula ad verilmez.</dd></div></dl></div></details>
+</section>
+
+<!-- ======================= DUVAR KARTLARI ======================= -->
+<section class="sayfa" id="p-duvar" data-ad="Duvar kartları">
+  <h1>Duvar kartları</h1>
+  <p class="giris">Acilde sen yokken de doğru şey yapılsın diye. Her kart bir A4 sayfadır, iki metreden başlığı okunur.</p>
+  <div class="cipler" id="dvCip"></div>
+  <div id="dvEksik"></div>
+  <div class="dvduzen"><div class="dvkagit" id="dvOn"></div>
+    <div><p><button class="dugme" data-is="dvyazdir">Bu kartı yazdır</button> <button class="dugme ince" data-is="dvhepsi">Hepsini yazdır</button></p>
+      <h2 id="duvar-yer">Hangisi nereye?</h2>
+      <div class="tablokap"><table><thead><tr><th>Kart</th><th>Nereye</th><th>Kime</th></tr></thead><tbody id="dvTablo"></tbody></table></div>
+      <h2 id="duvar-asma">Asmadan önce</h2>
+      <ol class="adimlar sik"><li>Enfeksiyon kontrol ekibine okut. İzolasyon odası sizde neredeyse adını yaz.</li><li>Kalite birimine göster; doküman kodu verirse alta ekle.</li><li>Başhekim onaylasın, tarihi yazılsın.</li><li>Numaraları arayıp dene.</li><li>Göz hizasına as, plastik kılıf kullan. Yanında başka duyuru olmasın.</li><li>Altı ayda bir bak: numara değiştiyse eskiyi topla.</li></ol>
+      <div class="not dikkat"><b>Bunlar hazır taslaktır, Bakanlık afişi değildir.</b> İlin gönderdiği bir afiş varsa önce onu as. Mesai dışı adımların tamamı için <a href="#/yonerge/belgeler">Nöbet talimatı</a> belgesini kullan.</div>
+    </div></div>
+</section>

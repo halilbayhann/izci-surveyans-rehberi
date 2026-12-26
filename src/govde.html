@@ -1,0 +1,890 @@
+<a class="atla" href="#ana">İçeriğe geç</a>
+<header class="ust">
+  <button class="menuac" data-is="menu" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="marka" href="#/panel"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M1 17h7l3-5 4 7 5-16 5 14h6"/><circle cx="34" cy="17" r="3.4"/></svg><span>İZCİ Sürveyans Rehberi</span></a>
+  <div class="ara"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="aramaKutusu" type="search" placeholder="Ara: suçiçeği, B01, silme paketi, C4…" aria-label="Rehberde ara" autocomplete="off"><kbd>Ctrl K</kbd>
+    <div id="aramaSonuc" class="arasonuc" hidden></div></div>
+  <div class="ustdugme">
+    <a class="dugme ince vakayaz" href="#/cizelge/yeni">Vaka yaz</a>
+    <button data-is="yazi" title="Yazı boyutunu değiştir" aria-label="Yazı boyutunu değiştir">Aa</button>
+    <button data-is="tema" title="Açık / koyu görünüm" aria-label="Açık ya da koyu görünüm"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+    <button data-is="yazdir" title="Bu sayfayı yazdır" aria-label="Bu sayfayı yazdır"><svg viewBox="0 0 24 24"><path d="M7 8V4h10v4M7 17H4V9h16v8h-3M7 14h10v6H7z"/></svg></button>
+  </div>
+</header>
+<nav id="yan" class="yan" aria-label="Bölümler"></nav>
+<div class="perde" data-is="menu"></div>
+
+<main id="ana" tabindex="-1">
+
+<!-- ======================= PANEL ======================= -->
+<section class="sayfa" id="p-panel" data-ad="Panel">
+  <div class="acilis">
+    <div><h1>Bugün ne yapacaksın?</h1>
+    <p>Bulaşıcı hastalık sürveyansında işin üç cümle: vaka <b>kaçmasın</b>, bildirim <b>gecikmesin</b>, bir araya gelen vakaları <b>ilk sen fark et</b>. Aşağıdan olana dokun, yapılacakları sırayla göster.</p></div>
+    <div class="gunkutu" id="gunKutu"></div>
+  </div>
+
+  <h2 id="ne-oldu">Şu an ne oldu?</h2>
+  <div class="durumlar" id="durumlar"></div>
+  <p id="panelAy"></p>
+
+  <div class="iki genis-sol">
+    <div class="kart"><div class="kartbas"><h2>Çizelgende bekleyen</h2><a class="dugme" href="#/cizelge/yeni">Vaka yaz</a></div><div id="pcDurum"></div></div>
+    <div class="kart"><h2>Sık açılanlar</h2><ul class="kisayol"><li><a href="#/takip">Örneğim ne oldu?</a><span>Yolda, ulaştı, gecikti</span></li><li><a href="#/raporlar">Biri sayı istedi</a><span>Hastalık Raporları</span></li><li><a href="#/cizelge/rapor">Altı aylık rapor</a><span>Çizelgeden doldurulur</span></li><li><a href="#/sunum">Hekimlere anlat</a><span>10 dakikalık sunum</span></li><li><a href="#/duvar">Acile kart as</a><span>8 hazır A4</span></li><li><a href="#/yonerge/belgeler" data-is="devirnotu">Yarın yokum</a><span>Devir notunu hazırlar</span></li></ul></div>
+  </div>
+
+  <div class="iki genis-sol">
+    <div class="kart">
+      <div class="kartbas"><h2>Süre cetveli</h2><label class="satirici">Başlangıç anı <input type="datetime-local" id="cetvelZaman"></label></div>
+      <p class="soluk">Tanı saatini yaz, sınırları görürsün. Temas ya da ilk dozdan sayılan satırlar için o olayın saatini gir.</p>
+      <ol class="cetvel" id="cetvel"></ol>
+    </div>
+    <div class="kart">
+      <div class="kartbas"><h2>Bugünün listesi</h2><span class="sayac" id="gunSayac"></span></div>
+      <div class="ilerleme"><i id="gunCubuk"></i></div>
+      <ul class="isaretli" id="gunListe"></ul>
+      <p class="soluk kucuk">Her gün kendiliğinden sıfırlanır. <a href="#/listeler">Haftalık, aylık ve yıllık listeler</a></p>
+    </div>
+  </div>
+
+  <div class="iki">
+    <div class="kart">
+      <h2>Beş dakikada özet</h2>
+      <ol class="ozetler">
+        <li><b>İZCİ</b>, Sağlık Bakanlığı'nın bulaşıcı hastalık izleme ve erken uyarı sistemidir. Veriyi sen girmezsin; hekimin HBYS'de yaptığı bildirim e-Nabız üzerinden oraya akar.</li>
+        <li><b>Senin yerin</b> hekim ile sistemin arasıdır: bildirimi kontrol eder, eksiği tamamlatır, gönderilmesini sağlar, İZCİ'deki işi kapatırsın.</li>
+        <li><b>Kırmızı satır</b> özellikli hastalıktır. Önce hekimi, sonra İlçe/İl'i telefonla ararsın.</li>
+        <li><b>ABE</b> ishal ve kusma grubudur. Tek tek bildirilmez, sayılır. <b>C4</b> "sayı olağanın üstünde, bak" demektir.</li>
+        <li><b>Yanlış tanı</b> yalnız İZCİ'de kapatılarak düzelmez. HBYS'den silme paketi gönderilir, muayene tanısı düzeltilir.</li>
+      </ol>
+    </div>
+    <div class="kart">
+      <div class="kartbas"><h2>Sinyal nasıl görünür?</h2><a class="dugme ince" href="#/abe/grafik">Grafiği okumayı öğren</a></div>
+      <div id="panelGrafik"></div>
+      <p class="soluk kucuk">Örnek veri; gerçek bir kuruma ait değildir.</p>
+    </div>
+  </div>
+
+  <div class="kart">
+    <div class="kartbas"><h2>Rehberi nasıl çalışmalı?</h2><span class="sayac" id="okumaSayac"></span></div>
+    <div class="ilerleme"><i id="okumaCubuk"></i></div>
+    <div class="yol" id="ogrenmeYolu"></div>
+  </div>
+
+  <div class="not dikkat"><b>Bu rehber resmî belge değildir.</b> Bakanlığın yayımladığı kılavuz, sunum ve yazılar ile İZCİ ekranlarından derlendi (Aralık 2026). İl ve ilçenin yazısı farklı söylüyorsa o geçerlidir. Tedavi, aşı ve ilaç kararı hekimindir. <a href="#/kaynaklar">Kaynaklar ve emin olamadıklarım</a></div>
+</section>
+
+<!-- ======================= TEMEL ======================= -->
+<section class="sayfa" id="p-temel" data-ad="Temel bilgiler">
+  <h1>Temel bilgiler</h1>
+  <p class="giris">Hiç bilmeyen biri için: sürveyans nedir, İZCİ ne işe yarar, veri nereden nereye gider?</p>
+
+  <h2>Sürveyans nedir?</h2>
+  <p>Düzenli bakıp zamanında haber vermektir. Mutfaktaki duman dedektörünü düşün: yangını söndürmez, dumanı ilk o fark eder. Sen hastalığı tedavi etmezsin; köydeki sudan zehirlenen 11 kişinin aynı köyden olduğunu ilk sen görürsün.</p>
+  <div class="uc">
+    <div class="kart"><h3>Topla</h3><p>Hekimin koyduğu bildirimi zorunlu tanılar, laboratuvar sonuçları, acildeki ishal ve döküntü sayıları.</p></div>
+    <div class="kart"><h3>Yorumla</h3><p>Olağan mı, fazla mı? Aynı okul, köy, hane tekrar ediyor mu?</p></div>
+    <div class="kart"><h3>Bildir</h3><p>Hekime, İlçe Sağlık'a, enfeksiyon kontrol ekibine. Sonra ne olduğunu yaz.</p></div>
+  </div>
+
+  <h2>Veri nasıl akar?</h2>
+  <div class="akis" role="img" aria-label="Hekim HBYS'de tanı girer, bildirim e-Nabız'a gider, İZCİ oradan alır, vaka hastanın adresine göre ilçeye ve hastaneye dağıtılır">
+    <div><b>Hekim</b><span>Muayenede tanıyı girer</span></div><i></i>
+    <div><b>HBYS (Fonet)</b><span>Bildirim ekranı açılır, senin listene düşer</span></div><i></i>
+    <div><b>e-Nabız</b><span>Paket gelir, SYS takip numarası alır</span></div><i></i>
+    <div class="vurgu"><b>İZCİ</b><span>Vaka açılır, adrese göre dağıtılır</span></div><i></i>
+    <div><b>İlçe ve hastane</b><span>Teyit, form, saha incelemesi</span></div>
+  </div>
+  <p>Bu yüzden İZCİ'de gördüğün yanlış, çoğu zaman İZCİ'nin değil <b>HBYS'de girilen kaydın</b> yanlışıdır ve orada düzeltilir.</p>
+  <div class="not ornek"><b>Örnek.</b> Hekim 10.40'ta suçiçeği tanısı koyup ekranı doldurdu. 10.41'de senin listene düştü; telefon boştu, tamamlattın, 10.55'te gönderdin. Saat 11.00 gibi İZCİ'de vaka görünür. Hastanın beyan adresi başka ilçedeyse vaka o ilçenin listesine gider.</div>
+
+  <h2>Dört tür sürveyans</h2>
+  <div class="tablokap"><table><thead><tr><th>Tür</th><th>Ne demek?</th><th>Senin işinde karşılığı</th></tr></thead><tbody>
+    <tr><td><b>Pasif</b></td><td>Hekim tanı koydukça bildirir</td><td>Günlük bildirim listesi</td></tr>
+    <tr><td><b>Aktif</b></td><td>Beklemeden gidip kayıt taranır</td><td>Kızamık ve gevşek felç için poliklinik ve servis kayıtlarını taramak; vaka yoksa "sıfır vaka" bildirmek</td></tr>
+    <tr><td><b>Sendromik</b></td><td>Kesin tanı beklenmeden belirtiler sayılır</td><td>ABE grafiği ve C sinyalleri</td></tr>
+    <tr><td><b>Sentinel</b></td><td>Seçilmiş merkezlerden ayrıntılı veri</td><td>Grip izlemi; kurumun seçildiyse yazı gelir</td></tr>
+  </tbody></table></div>
+
+  <h2>Üç vaka tipi</h2>
+  <div class="uc">
+    <div class="kart"><h3>Şüpheli</h3><p>Belirtiler uyuyor, kanıt yok. <b>Bildirmek için yeterlidir.</b></p><p class="soluk">Ateş ve döküntüsü olan çocuk</p></div>
+    <div class="kart"><h3>Olası</h3><p>Belirtiler uyuyor, ayrıca bir bağlantı ya da destekleyici test var.</p><p class="soluk">Kardeşi kızamık olmuş, ateşli ve döküntülü çocuk</p></div>
+    <div class="kart"><h3>Kesin</h3><p>Laboratuvar doğruladı.</p><p class="soluk">Kızamık IgM pozitif</p></div>
+  </div>
+
+  <h2>Karıştırılan beş iş</h2>
+  <div class="tablokap"><table><thead><tr><th>İş</th><th>Ne zaman?</th><th>Kim yapar?</th></tr></thead><tbody>
+    <tr><td><b>İhbar</b></td><td>Özellikli hastalık şüphesinde, hemen, telefonla</td><td>Hekim ya da sen; kim aradıysa yazar</td></tr>
+    <tr><td><b>Bildirim</b></td><td>Her BZBH tanısında; yasal süre 24 saat, hedef ilk 6 saat</td><td>Hekim doldurur, sen kontrol eder ve gönderimi izlersin</td></tr>
+    <tr><td><b>Vaka incelemesi</b></td><td>Hastalığın formu varsa</td><td>Hastane sürveyans sorumlusu / hekim</td></tr>
+    <tr><td><b>Saha incelemesi (filyasyon)</b></td><td>Kaynak ve temaslı aranacaksa</td><td>İlçe Sağlık Müdürlüğü / TSM; hastane içindeki temaslıyı sen araştırırsın</td></tr>
+    <tr><td><b>Salgın incelemesi</b></td><td>Artış ya da kümelenmede; bazı hastalıklarda tek vakada</td><td>İl / ilçe ekibi, sen hastane verisini verirsin</td></tr>
+  </tbody></table></div>
+
+  <h2>Dayanağın ne?</h2>
+  <ul class="liste">
+    <li><b>1593 sayılı Umumi Hıfzıssıhha Kanunu:</b> bildirim yükümlülüğü; 282. maddede bildirmeyene idari para cezası.</li>
+    <li><b>Bulaşıcı Hastalıklar Sürveyans ve Kontrol Esasları Yönetmeliği</b> (2007; 2011, 2019 ve 2020 değişiklikleri): hastalık listesi ve vaka tanımları.</li>
+    <li><b>2015/18 sayılı Genelge:</b> ihbar ve bildirim sistemi. <b>2018/22 sayılı Genelge:</b> Bulaşıcı Hastalıklar ile Mücadele Rehberi.</li>
+    <li><b>Yataklı Tedavi Kurumlarında Bulaşıcı Hastalık Sürveyans Görevlilerinin Çalışma Usul ve Esasları Hakkında Yönerge (2025):</b> doğrudan senin görevini anlatır. Bağlantısı ve sade özeti: <a href="#/yonerge">Yönerge ve görevlendirme</a>.</li>
+    <li><b>6698 sayılı KVKK:</b> hasta bilgisini kiminle paylaşamayacağın.</li>
+  </ul>
+</section>
+
+<!-- ======================= GÖREV ======================= -->
+<section class="sayfa" id="p-gorev" data-ad="Görevin ve ilk günler">
+  <h1>Görevin ve ilk günler</h1>
+  <p class="giris">Hastanede mi, ilçede mi görevlendirileceğin belli değilse ikisini de oku. Ekran aynı ekran, sorumluluk farklı.</p>
+  <div class="sekmeler" data-sekme="gorev">
+    <button data-s="hastane" class="acik">Hastanede sürveyans sorumlusu</button><button data-s="ilce">İlçe Sağlık / TSM</button>
+  </div>
+  <div class="sekme acik" data-g="gorev" data-s="hastane" id="gorev-hastane">
+    <p>Yüz yatak ve üzeri hastanelerde sorumlu hekimi olan bir sürveyans <b>birimi</b>, daha küçüklerde tek bir hastane sürveyans <b>sorumlusu</b> bulunur. Kimin görevlendirileceği ve 28 maddelik resmî görev listesi <a href="#/yonerge">Yönerge ve görevlendirme</a> sayfasında.</p>
+    <h2>Senden beklenenler</h2>
+    <ol class="adimlar">
+      <li><b>Bildirimi toplarsın.</b> Hekimlerin yaptığı bütün bildirimler HBYS'deki listene düşer.</li>
+      <li><b>Kontrol edersin.</b> Kod doğru mu, vaka tipi ve belirti tarihi dolu mu, adres ve telefon var mı?</li>
+      <li><b>Düzelttirirsin.</b> Tanı, vaka tipi ve belirti tarihini yalnız hekim değiştirir. Sen beyan adresi ve telefonu düzeltirsin.</li>
+      <li><b>Gönderirsin.</b> Gün bitmeden listede bekleyen kalmaz.</li>
+      <li><b>İhbar edersin.</b> Özellikli hastalıkta telefon açar, kiminle saat kaçta konuştuğunu yazarsın.</li>
+      <li><b>İZCİ'yi kapatırsın.</b> Teyit, Vaka İnceleme Formu, hastane içindeki temaslıların formu, süreç kapatma.</li>
+      <li><b>Kaçağı ararsın.</b> Laboratuvar pozitiflerini, yatan hasta tanılarını ve acil kayıtlarını bildirimlerle karşılaştırırsın.</li>
+      <li><b>Sinyali izlersin.</b> ABE, grip benzeri, döküntülü, veziküllü ve bulaşıcı akut hepatit grafikleri.</li>
+      <li><b>Bilgi verirsin.</b> Hekimlere, enfeksiyon kontrol ekibine, başhekimliğe ve İlçe Sağlık'a.</li>
+      <li><b>Raporlar ve eğitirsin.</b> Altı ayda bir başhekimliğe rapor, yılda bir yönetimle toplantı, kurum personeline eğitim.</li>
+    </ol>
+    <div class="not"><b>Sınırın.</b> Tanı koymaz, tanı değiştirmez, ilaç ya da aşı kararı vermezsin. Şüphelendiğin şeyi hekime sorar, yanıtını yazarsın.</div>
+  </div>
+  <div class="sekme" data-g="gorev" data-s="ilce" id="gorev-ilce">
+    <p>İlçe Sağlık Müdürlüğü ya da Toplum Sağlığı Merkezi'nde iş kâğıttan sahaya kayar. Hastane "kim hasta" der, ilçe "nereden bulaştı, daha kime bulaşacak" sorusunu yanıtlar.</p>
+    <h2>Senden beklenenler</h2>
+    <ol class="adimlar">
+      <li><b>Açık listeyi boşaltırsın.</b> Adresi ilçende olan bütün vakalar sana düşer; başka hastanede tanı almış olsalar bile.</li>
+      <li><b>Teyit edersin.</b> Özellikli vakada hastaneyi ve hekimi ararsın.</li>
+      <li><b>Sahaya çıkarsın.</b> Ev, okul, su, gıda, hayvan. Saha İnceleme Formu'nu doldurursun.</li>
+      <li><b>Temaslıları izlersin.</b> Her temaslı için ayrı Temaslı Takip Formu; örneğin kızamıkta 21 gün.</li>
+      <li><b>Aile hekimiyle çalışırsın.</b> Aşı durumu, ulaşılamayan kişi, ev izlemi.</li>
+      <li><b>Kuduz takvimini yürütürsün.</b> Gelmeyen kişiyi arar, bulunamazsa evine gidersin.</li>
+      <li><b>Yanlış adreslileri yönlendirirsin.</b> Doğru il ya da ilçeye.</li>
+      <li><b>Müdahale oranını korursun.</b> Ay sonunda inceleme bekleyen vakan kalmamalı.</li>
+    </ol>
+    <div class="not"><b>Diğer kurumlar.</b> Hayvan ve gıda için İlçe Tarım ve Orman Müdürlüğü, su için belediye ya da İl Özel İdaresi, okul için İlçe Millî Eğitim. Yazışmayı telefonla başlat, yazıyla tamamla.</div>
+  </div>
+
+  <h2 id="gorev-ilkgun">İlk gün, ilk hafta, ilk ay</h2>
+  <div class="uc">
+    <div class="kart"><h3>İlk gün</h3><ul class="isaretli" id="ilkGun"></ul></div>
+    <div class="kart"><h3>İlk hafta</h3><ul class="isaretli" id="ilkHafta"></ul></div>
+    <div class="kart"><h3>İlk ay</h3><ul class="isaretli" id="ilkAy"></ul></div>
+  </div>
+
+  <h2>Kiminle ne konuşursun?</h2>
+  <div class="tablokap"><table><thead><tr><th>Kişi</th><th>Konu</th><th>Söyleyeceğin cümle</th></tr></thead><tbody>
+    <tr><td>Hekim</td><td>Eksik ya da hatalı bildirim</td><td>"Hocam, 10.40'taki suçiçeği hastasında belirti tarihi boş, iki alan kaldı."</td></tr>
+    <tr><td>Laboratuvar</td><td>Pozitif sonuç listesi, etken bildirimi</td><td>"Her gün saat 15.00'te o günün pozitiflerini bana iletir misiniz?"</td></tr>
+    <tr><td>Enfeksiyon kontrol hemşiresi</td><td>İzolasyon, temaslı personel</td><td>"204'te kızamık şüphesi var, hava yolu izolasyonu gerekiyor."</td></tr>
+    <tr><td>Bilgi işlem / Fonet</td><td>Gönderilemeyen paket, eski kod listesi</td><td>"SYS numarası … olan bildirim saat 11.20'de şu hatayı verdi."</td></tr>
+    <tr><td>İlçe Sağlık</td><td>İhbar, kümelenme</td><td>"Aynı köyden dünden beri 11 ishal vakamız var, listeyi gönderiyorum."</td></tr>
+    <tr><td>Başhekimlik</td><td>Oranlar, tekrar eden sorun</td><td>"Bu ay bildirim oranımız %96; eksiklerin hepsi hafta sonundan."</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ======================= YÖNERGE ======================= -->
+<section class="sayfa" id="p-yonerge" data-ad="Yönerge ve görevlendirme">
+  <h1>Yönerge ve görevlendirme</h1>
+  <p class="giris">Sürveyansta kim görevlendirilir, Yönerge nerede bulunur, hastanenin kendi belgesi nasıl olur?</p>
+  <div class="not"><b>Yönergede yazan ile öneri ayrı.</b> Yanında (m.5) gibi madde numarası olan cümleler Bakanlığın 2025 Yönergesinde yazar. Numarası olmayanlar öneridir, kurumuna göre değiştirebilirsin.</div>
+
+  <h2 id="yonerge-arac" data-k="Hastanene göre">Hastanene göre kim gerekir?</h2>
+  <div class="kart">
+    <div class="alanlar"><label>Yatak sayısı <input type="number" id="ynYatak" min="1" max="9999" inputmode="numeric"></label>
+      <label>Senin mesleğin <select id="ynMeslek"><option value="saglik">Hemşire, ebe, sağlık memuru, tekniker ya da teknisyen</option><option value="diger">Diğer hekim dışı sağlık meslek mensubu</option><option value="hekim">Hekim</option><option value="idari">Tıbbi sekreter, memur, veri hazırlama</option></select></label></div>
+    <p id="ynEkkKap"><label class="satirici"><input type="checkbox" id="ynEkk"> Enfeksiyon kontrol komitesinde görevliyim</label></p>
+    <div id="ynSonuc" aria-live="polite"></div>
+  </div>
+
+  <h2 id="yonerge-nerede">Yönerge nerede?</h2>
+  <div class="kart">
+    <h3>Yataklı Tedavi Kurumlarında Bulaşıcı Hastalık Sürveyans Görevlilerinin Çalışma Usul ve Esasları Hakkında Yönerge</h3>
+    <p>Sağlık Bakanlığı, 2025 (belge kaydı 19.11.2025). 14 madde, üst yazısıyla 7 sayfa. Kamu, özel ve üniversite hastanelerini kapsar; ağız ve diş sağlığı merkezlerini kapsamaz (m.2).</p>
+    <p><a class="dugme" href="https://dosyaism.saglik.gov.tr/Eklenti/271622/0/26-yatakli-tedavi-kurumlarinda-bulasici-hastalik-surveyans-gorevlilerinin-calisma-usul-ve-esaslari-hakkinda-yonergepdf.pdf" target="_blank" rel="noopener">Yönergeyi aç (PDF)</a> <a class="dugme ince" href="https://istanbulism.saglik.gov.tr/TR-50492/dokumanlar.html" target="_blank" rel="noopener">Bulunduğu liste, 26. sıra</a></p>
+    <p class="soluk">Bağlantı açılmazsa kendi il sağlık müdürlüğünün sitesinde "sürveyans görevlilerinin çalışma usul" diye ara ya da ilçenin bulaşıcı hastalıklar biriminden EBYS ile iste. Dosya taranmış olduğu için içinde kelime aranmaz; maddeleri bu sayfada bulabilirsin.</p>
+  </div>
+  <div class="tablokap"><table><thead><tr><th>Belge</th><th>Sana ne söyler?</th><th>Hastanede nerede dursun?</th></tr></thead><tbody>
+    <tr><td><b>1593 sayılı Kanun</b></td><td>Bildirmek zorunludur; bildirmeyene para cezası vardır (madde 282)</td><td>Klasörde yalnız ilgili maddeler</td></tr>
+    <tr><td><b>Sürveyans Yönetmeliği</b> (2007, değişiklikleriyle)</td><td>Hastalık listesi, vaka tanımları, 100 yatak sınırı (madde 5)</td><td>Bilgisayarda; vaka tanımları elinin altında</td></tr>
+    <tr><td><b>2015/18 Genelge</b></td><td>İhbar ve bildirim yolu, laboratuvarın etken bildirimi</td><td>Klasörde</td></tr>
+    <tr><td><b>2025 Yönergesi</b></td><td>Kim, kaç kişi, hangi görev, oda, yetki, mesai dışı</td><td>Klasörde ve başhekimlikte</td></tr>
+    <tr><td><b>Kurum içi talimat</b></td><td>Sizin hastanede hangi kişi, hangi telefon, hangi saat</td><td>Kalite doküman sistemi; bir sayfalık özeti acilde ve nöbetçi hekim odasında</td></tr>
+  </tbody></table></div>
+  <div class="not dikkat"><b>İki belge farklı söylüyor.</b> 2015/18 Genelge görevlinin başhekim yardımcısına bağlı çalışacağını yazar. 2025 Yönergesinde görevliyi başhekim belirler, birim başhekimin sorumluluğunda çalışır (m.5/2, m.6/2). Yönerge daha yeni ve doğrudan bu göreve özel; görev yazısında onu dayanak göster. Başhekim günlük takibi yine bir yardımcısına bırakabilir.</div>
+  <details><summary>Sürveyans klasöründe neler olmalı?</summary><div><ul class="liste sik"><li>Görev yazıları (asıl, yedek, varsa sorumlu hekim) ve ilçeye personel bildirimi</li><li>2025 Yönergesi ve onaylı kurum içi talimat</li><li>Güncel telefon listesi ve nöbet talimatı</li><li>İhbar kaydı: tarih, saat, konuşulan kişi, konu</li><li>Sıfır vaka bildirimleri ve aktif sürveyans formları</li><li>Altı aylık raporlar, yıllık toplantı tutanakları, eğitim imza listeleri</li><li>Sinyal değerlendirme notları ve devir tutanakları</li></ul><p>Klasörde hasta bilgisi varsa kilitli dolapta durur (m.12).</p></div></details>
+
+  <h2 id="yonerge-kim" data-k="Kim olabilir?">Kim görevli olmalı?</h2>
+  <div class="tablokap"><table><thead><tr><th>Yatak</th><th>Yapı</th><th>Sorumlu hekim</th><th>Görevli</th><th>Yardımcı personel</th><th>Ek görev</th></tr></thead><tbody id="ynYatakTablo"></tbody></table></div>
+  <p class="soluk kucuk">Kaynak: Yönerge m.5 ve m.6. Bağlı ya da ek binası olan hastanede toplam yatak sayısına bakılır, tek merkezî birim kurulur (m.6/4). İşaretli satır, yukarıda yazdığın yatak sayısına uyar.</p>
+  <div class="iki">
+    <div class="kart"><h3>Kimler olabilir?</h3><ul class="liste">
+      <li><b>100 yatağın altında:</b> hekim dışı sağlık meslek mensubu. Öncelik hemşire, ebe, sağlık memuru, sağlık teknikeri ve teknisyeninde (m.5/2).</li>
+      <li><b>100 yatak ve üzerinde:</b> sorumlu hekim ve birim personeli (m.6/2).</li>
+      <li><b>Yardımcı olarak:</b> tıbbi sekreter, memur, veri hazırlama ve kontrol işletmeni (m.5/3).</li>
+      <li><b>Belirleyen kişi:</b> her iki durumda da başhekim.</li></ul></div>
+    <div class="kart"><h3>Kimler olamaz?</h3><ul class="liste">
+      <li><b>Enfeksiyon kontrol komitesinde görevli hekim dışı sağlık personeli</b> (m.5/2, m.6/2). Sertifikalı enfeksiyon kontrol hemşiresine zaten başka görev verilemez (Enfeksiyon Kontrol Yönetmeliği, 18.12.2025, m.12/3).</li>
+      <li><b>Sağlık personeli olmayan biri, tek başına.</b> Yalnız yardımcı personel olabilir.</li>
+      <li><b>Küçük hastanede hekim, asıl görevli olarak.</b> Yönerge hekim dışı personel diyor. Danışılan hekim olması yine de iyi olur.</li></ul></div>
+  </div>
+  <div class="kart"><h3>Sorumlu hekim hangi sırayla seçilir? (100 yatak ve üzeri, m.6/7)</h3><ol class="adimlar sik"><li>Enfeksiyon hastalıkları ve klinik mikrobiyoloji ya da tıbbi mikrobiyoloji uzmanı</li><li>Yoksa iç hastalıkları, çocuk, göğüs hastalıkları ya da aile hekimliği uzmanı</li><li>O da yoksa diğer uzmanlar ya da pratisyen hekim</li></ol></div>
+  <div class="not ipucu"><b>Kişi seçerken.</b> Gündüz çalışan, HBYS'yi bilen, hekime telefon açmaktan çekinmeyen biri en rahat yürütür. Yedeğini ilk günden yazıya koydur: Yönergede "yedek" sözü geçmez, ama iş izin yüzünden durmaz.</div>
+  <details><summary>İlçe Sağlık'ta görevlendirilirsen</summary><div><p>Bu Yönerge hastaneler içindir; ilçe personeli için sayı ya da meslek şartı yazmaz. İlçenin işi Toplum Sağlığı Merkezi ve Bağlı Birimler Yönetmeliği'nin 14. maddesindedir:</p><ul class="liste sik"><li>Bildirimleri kabul etmek, kalitesini izlemek, geri bildirim yapmak</li><li>Filyasyonu yürütmek ve kaydını tutmak; gerekirse aile hekimini ekibe katmak</li><li>Salgında önlem almak, kurumları ve halkı bilgilendirmek</li><li>Örnek kaplarını ulaştırmak, örneğin müdürlüğe uygun koşulda gitmesini sağlamak</li><li>Aile hekimliği çalışanlarını eğitmek</li></ul><p>Görev yazını ilçe sağlık müdürlüğü verir. Hastaneden ne isteyebileceğini öğrenmek için bu sayfayı yine de oku.</p></div></details>
+
+  <h2 id="yonerge-gorevler" data-k="Görevler">Yönergenin verdiği görevler</h2>
+  <p>Yönergenin 7. maddesinde 28 iş sayılır. 100 yatağın altında bunların hepsini hastane sürveyans sorumlusu yapar (m.7/2). Aşağıda yapılma zamanına göre dizildi.</p>
+  <div class="iki" id="ynGorev"></div>
+
+  <h2 id="yonerge-roller">Kim ne yapar?</h2>
+  <div class="tablokap"><table><thead><tr><th>İş</th><th>Yapan</th><th>Destek veren</th><th>Ne zaman?</th></tr></thead><tbody id="ynRol"></tbody></table></div>
+
+  <h2 id="yonerge-denetim">Kurumun hazır mı?</h2>
+  <p>Hastanende var olanı işaretle. Kalanlar, başhekimliğe verebileceğin bir yazıya kendiliğinden dökülür.</p>
+  <div class="kart" id="ynKart">
+    <div class="kartbas"><h3>Yönergenin istedikleri</h3><span class="sayac" id="ynSayac"></span></div>
+    <div class="ilerleme"><i id="ynCubuk"></i></div>
+    <ul class="isaretli" id="ynDenetim"></ul>
+    <h3 class="araad">Yönerge istemiyor, işini kolaylaştırır</h3>
+    <ul class="isaretli" id="ynEk"></ul>
+  </div>
+  <details><summary>Eksikler yazısı</summary><div><pre class="cikti" id="ynEksik" tabindex="0"></pre><button class="dugme ince" data-is="yneksik">Kopyala</button></div></details>
+
+  <h2 id="yonerge-kurumici" data-k="Kurum içi belge">Kurum içi yönerge nasıl olmalı?</h2>
+  <p>Bakanlığın Yönergesi ne yapılacağını söyler. Hastanenin kendi belgesi "bizde kim, hangi telefonla, saat kaçta" sorusunu yanıtlar. Yeni kural koymaz, Yönergeyle çelişmez. Kalite sisteminde bunun adı çoğu kez <b>talimat</b> ya da <b>prosedürdür</b>; adını ve kodunu kalite birimi verir.</p>
+  <div class="bakis"><div><span>Uzunluk</span><b>2–4 sayfa</b></div><div><span>Yazan</span><b>Sürveyans görevlisi</b></div><div><span>Okuyan</span><b>Hekim, laboratuvar, enfeksiyon kontrol, kalite</b></div><div><span>Onaylayan</span><b>Başhekim</b></div><div><span>Yenileme</span><b>Yılda bir; kişi ya da telefon değişince hemen</b></div></div>
+  <div class="tablokap"><table><thead><tr><th>Bölüm</th><th>İçinde ne olmalı?</th><th>Yazılmazsa ne olur?</th></tr></thead><tbody id="ynBolum"></tbody></table></div>
+  <h3>Yayına alma</h3>
+  <ol class="adimlar"><li>Aşağıdaki talimat taslağını kendi saatlerin ve telefonlarınla doldur.</li><li>Laboratuvar, acil, enfeksiyon kontrol ve bilgi işlem okusun; yapamayacakları bir şey yazılmasın.</li><li>Kalite birimi kod ve revizyon numarası versin, başhekim onaylasın.</li><li>EBYS ile duyur, okundu bilgisini sakla. Eski kopyaları topla.</li><li>Bir hafta sonra dene: gece nöbetinde "kızamık şüphesi geldi, ne yaparsın?" diye sor. Yanıt gelmiyorsa belge fazla uzundur.</li></ol>
+
+  <h2 id="yonerge-belgeler">Hazır belgeler</h2>
+  <p>Bilgileri bir kez yaz, bütün belgelere yerleşir. Boş kalanlar köşeli parantezle görünür. Yazdıkların yalnız bu tarayıcıda durur.</p>
+  <div class="kart"><div class="alanlar yonalan" id="ynAlan"></div></div>
+  <div class="cipler" id="ynCip"></div>
+  <p class="soluk" id="ynBelgeAd"></p>
+  <div class="belgekagit belge" id="ynKagit" tabindex="0" role="region" aria-label="Belge önizlemesi"></div>
+  <p><button class="dugme" data-is="ynword">Word olarak indir</button> <button class="dugme ince" data-is="ynyazdir">Yazdır ya da PDF yap</button> <button class="dugme ince" data-is="ynkopya">Metni kopyala</button></p>
+  <div class="not dikkat"><b>Bunlar örnek taslaktır, resmî belge değildir.</b> Yazının başlığı, sayısı ve tarihi EBYS'den gelir. İlin istediği bir biçim varsa onu kullan. Kimlik numarasını buraya yazma, EBYS yazısının ekine koy.</div>
+
+  <h2 id="yonerge-sorun" data-k="Sorunlar">Görevlendirmede çıkan sorunlar</h2>
+  <ul class="liste" id="ynSorun"></ul>
+</section>
+
+<!-- ======================= İZCİ ======================= -->
+<section class="sayfa" id="p-izci" data-ad="İZCİ ekranları">
+  <h1>İZCİ ekranları</h1>
+  <p class="giris">Menüyü, listelerin rengini ve vaka sayfasını tanı. Ekran adları Aralık 2026'da hastane kullanıcısıyla görülen hâliyle yazıldı.</p>
+
+  <h2 id="izci-giris">Giriş</h2>
+  <ol class="adimlar">
+    <li><b>izci.saglik.gov.tr</b> adresini aç; seni Bakanlığın ortak giriş sayfasına (giris.saglik.gov.tr) götürür.</li>
+    <li>Sağlık e-postası, e-Devlet, e-imza, mobil imza ya da T.C. kimlik kartıyla gir.</li>
+    <li>İşin bitince sağ üstten <b>Çıkış Yap</b>. Ortak bilgisayarda sekmeyi kapatmak yetmez.</li>
+  </ol>
+
+  <h2 id="izci-panel">Ana panel</h2>
+  <p>Açılış ekranında üstte <b>"Bugün sizi bekleyenler"</b> kutusu vardır: teyit bekleyen özellikli bildirim, gecikmiş kuduz aşısı, bugün planlanan kuduz aşısı. Altında üç renkli sayaç bulunur:</p>
+  <div class="uc sayacornek">
+    <div class="mavi"><b>12</b><span>Mevcut bildirimler</span><small>Listendeki bütün açık işler</small></div>
+    <div class="kirmizi"><b>1</b><span>Özellikli bildirimler</span><small>Önce bu. Hekimi ara</small></div>
+    <div class="sari"><b>2</b><span>Yönlendirilmiş bildirimler</span><small>Başka yerden sana gönderilmiş</small></div>
+  </div>
+  <p>Grafiklerde günlük bildirim sayısı ve zamanındalık dağılımı görünür: 0–6 saat, 7–12, 13–24 saat, 2–7 gün, 8 gün ve üzeri. Sayaçlardaki sayılar örnektir.</p>
+
+  <h2 id="izci-listeler" data-k="Listeler">Beş liste, beş ayrı iş</h2>
+  <div class="tablokap"><table><thead><tr><th>Liste</th><th>İçinde ne var?</th><th>Ne zaman açarsın?</th></tr></thead><tbody>
+    <tr><td><b>Açık bildirimler</b></td><td>Teyit ya da inceleme bekleyen vakalar</td><td>Her gün. Yapılacaklar listen</td></tr>
+    <tr><td><b>Kapalı bildirimler</b></td><td>Biten, form istemeyen, silinen, teyit edilmeyen kayıtlar</td><td>Kaydı ararken</td></tr>
+    <tr><td><b>Vaka listesi</b></td><td>Geçerli bütün vakalar</td><td>Rapor ve sayı için</td></tr>
+    <tr><td><b>E-Nabız'a gönderilmiş</b></td><td>Kurumundan son 30 günde giden her şey</td><td>"Gitti mi?" sorusunda</td></tr>
+    <tr><td><b>İlçesiz bildirimler</b></td><td>Adresinde yalnız il yazanlar</td><td>İl kullanıcısının işi</td></tr>
+  </tbody></table></div>
+  <div class="ekran"><div class="ekranbas">Örnek: açık bildirim listesi <span>uydurma kayıtlar</span></div>
+    <div class="tablokap"><table class="izcitablo"><thead><tr><th>Sıra</th><th>Teyit durumu</th><th>İlçe</th><th>Adı soyadı</th><th>Tanı adı</th><th>Tanı tipi</th><th>Tanı tarihi</th><th>İşlemler</th></tr></thead><tbody>
+      <tr class="k"><td>1</td><td>Teyit bekliyor</td><td>Örnek ilçe</td><td>Örnek Hasta A</td><td>Kızamık</td><td>Olası</td><td>21.12</td><td>✎</td></tr>
+      <tr class="s"><td>2</td><td>Yönlendirildi</td><td>Örnek ilçe</td><td>Örnek Hasta B</td><td>Hepatit A</td><td>Kesin</td><td>20.12</td><td>✎</td></tr>
+      <tr><td>3</td><td>İnceleme bekliyor</td><td>Örnek ilçe</td><td>Örnek Hasta C</td><td>Suçiçeği</td><td>Olası</td><td>20.12</td><td>✎</td></tr>
+    </tbody></table></div>
+    <p>Kırmızı: özellikli, önce teyit. Sarı: sana yönlendirilmiş. Beyaz: diğerleri. Kalem simgesi vaka sayfasını açar. Üstte "Tümü / Özellikli / Özellikli olmayanlar", "Filtreyi Sıfırla" ve "Sütun Ekle-Kaldır" düğmeleri bulunur.</p></div>
+
+  <h2 id="izci-vaka" data-k="Vaka sayfası">Vaka sayfası (Bildirim Detayları)</h2>
+  <p>Kalem simgesine basınca açılır. Yukarıdan aşağı şunlar vardır:</p>
+  <div class="tablokap"><table><thead><tr><th>Bölüm</th><th>Ne işe yarar?</th><th>Sen ne yaparsın?</th></tr></thead><tbody>
+    <tr><td>Süreç durumu ve aktif kurum</td><td>Vaka şu an kimde, hangi aşamada</td><td>Önce buraya bak</td></tr>
+    <tr><td><b>İş ve İşlemler Listesi</b></td><td>Bu vakada doldurulması istenen formlar</td><td>Buradan başla</td></tr>
+    <tr><td>Bildirime Ait Mevcut Formlar</td><td>Doldurulmuş formlar, kim ne zaman doldurdu</td><td>Aynı formu ikinci kez açma</td></tr>
+    <tr><td>Bildirim Süreç Bilgisi</td><td>Kim, ne zaman, hangi işlemi yaptı</td><td>Geçmişi okumak için</td></tr>
+    <tr><td>Vaka ve iletişim bilgileri</td><td>Kimlik, doğum tarihi, telefon</td><td>Telefon yoksa "Telefon ekle"</td></tr>
+    <tr><td>Aile hekimi, okul bilgisi</td><td>Ulaşılamayan hasta ve sınıf bağlantısı için</td><td>Kümelenme ararken çok işe yarar</td></tr>
+    <tr><td>Tanı bilgileri</td><td>Tanı, vaka tipi, belirti tarihi, tanı zamanı, bildiren kişi</td><td>Yanlışsa hekimi ara</td></tr>
+    <tr><td>Adres: SYS ve KPS sekmeleri</td><td>SYS bildirimden gelen, KPS nüfustaki adres</td><td>Farklıysa hastaya sor, "Adres ekle"</td></tr>
+    <tr><td>Aşı bilgileri, bildirim geçmişi</td><td>İlgili aşıları ve aynı hastalığın eski kayıtları</td><td>Mükerreri buradan yakalarsın</td></tr>
+    <tr><td>Notlar ve dosyalar</td><td>Not, PDF, Word, Excel, resim eklenebilir</td><td>Telefon görüşmeni yaz</td></tr>
+    <tr><td>Hatırlatıcı</td><td>Bu vaka için tarihli uyarı</td><td>"Taburcu olunca form" gibi işler için kur</td></tr>
+  </tbody></table></div>
+  <div class="not ipucu"><b>İpucu.</b> Eklediğin telefon ve adres asıl kaynağı değiştirmez, yanında ayrı bir rozetle görünür. Asıl düzeltme HBYS'den yeniden gönderimle olur.</div>
+
+  <h2 id="izci-teyit" data-k="Teyit">Özellikli bildirim teyidi</h2>
+  <p>Çiçek, çocuk felci, meningokok, kızamık, difteri, kolera, SARS, Ebola gibi tek vakası bile önemli hastalıklar bu gruptadır. Bildirim düşünce SMS ya da e-posta gelir; satır kırmızıdır.</p>
+  <ol class="adimlar">
+    <li>Vaka sayfasını aç, tanıyı koyan hekimin adını bul.</li>
+    <li>Hekimi <b>telefonla ara</b>: "Gerçekten bu tanıyı mı düşünüyorsunuz, yoksa kod mu karıştı?"</li>
+    <li>"Bildirim Teyidi İşlemini Aç" düğmesine bas. Görüştüğün kişiyi, telefonunu ve sonucu yaz.</li>
+    <li><b>Doğruysa:</b> "Vaka Doğrulandı". İlçe/İl'i ara, formlara geç.</li>
+    <li><b>Yanlışsa:</b> "Vaka Doğrulanmadı – hatalı bildirim / ICD-10". Kayıt kapanır ve raporlara girmez. Ardından HBYS'de silme paketi ve tanı düzeltmesi gerekir.</li>
+  </ol>
+
+  <h2 id="izci-kapatma">Süreci kapatmak</h2>
+  <p>İş bitince vaka sayfasındaki "Bildirim Sürecini Sonlandır" ile neden seçerek kapatırsın.</p>
+  <div class="tablokap"><table><thead><tr><th>Neden</th><th>Ne zaman seçilir?</th></tr></thead><tbody>
+    <tr><td>İnceleme tamamlandı</td><td>Formlar dolu, yapılacak kalmadı</td></tr>
+    <tr><td>İnceleme devam ediyor (bilgi bekleniyor)</td><td>Hasta yatıyor, laboratuvar bekleniyor; vaka açık kalır</td></tr>
+    <tr><td>Bildirim / tanı hatalı</td><td>Hekim yanlış olduğunu söyledi</td></tr>
+    <tr><td>Mükerrer bildirim</td><td>Aynı vaka zaten var</td></tr>
+    <tr><td>Görüşmeyi kabul etmedi</td><td>Kişi konuşmak istemiyor</td></tr>
+    <tr><td>Ulaşılamadı</td><td>Farklı saatlerde denendi, sonuç yok</td></tr>
+    <tr><td>e-Nabız'a çok geç gönderildi</td><td>Tanıdan 30 günden fazla sonra gelen bildirim</td></tr>
+  </tbody></table></div>
+  <p>Yanlış kapattıysan vaka sayfasında "Bildirim Sürecini Yeniden Başlat" düğmesi vardır.</p>
+
+  <h2 id="izci-durum" data-k="Durum yazıları">Durum yazıları ne anlama geliyor?</h2>
+  <div class="tablokap"><table><thead><tr><th>Ekranda yazan</th><th>Anlamı</th><th>Göründüğü yer</th><th>Senin işin</th></tr></thead><tbody id="surecTablo"></tbody></table></div>
+
+  <h2 id="izci-menu" data-k="Menü">Menü menü ne var?</h2>
+  <div class="tablokap"><table><thead><tr><th>Menü</th><th>Sayfa</th><th>Ne işe yarar?</th><th>Ne sıklıkta?</th></tr></thead><tbody id="menuTablo"></tbody></table></div>
+  <div class="not"><b>Menünde eksik sayfa olabilir.</b> Görünenler yetkine bağlıdır. Hastane, ilçe ve il kullanıcısı farklı menü görür; kuduz ekranları ayrı yetki ister.</div>
+</section>
+
+<!-- ======================= FORMLAR ======================= -->
+<section class="sayfa" id="p-formlar" data-ad="İnceleme formları">
+  <h1>İnceleme formları</h1>
+  <p class="giris">Hangi formun istendiğini ezberleme. Vaka sayfasındaki "İş ve İşlemler Listesi" söyler.</p>
+  <div class="tablokap"><table><thead><tr><th>Form</th><th>Kim doldurur?</th><th>Ne sorar?</th><th>Örnek</th></tr></thead><tbody>
+    <tr><td><b>Vaka İnceleme Formu</b></td><td>Hastane sürveyans sorumlusu / hekim</td><td>Belirtiler, yatış, laboratuvar, aşı, seyahat, sonuç</td><td>Suçiçeği: yatış var mı, sonuç ne?</td></tr>
+    <tr><td><b>Saha İnceleme Formu</b></td><td>İlçe Sağlık / TSM</td><td>Kaynak, ev, okul, su, gıda, hayvan, alınan önlem</td><td>Hepatit A: evin suyu nereden?</td></tr>
+    <tr><td><b>Temaslı Takip Formu</b></td><td>İlçe Sağlık / TSM; hastane içindeki temaslı için sen</td><td>Her temaslı için ayrı: kimlik, aşı, izlem günleri</td><td>Kızamık: sınıftaki 24 çocuk = 24 form</td></tr>
+    <tr><td><b>İl Vaka Takip Formu</b></td><td>Yalnız il kullanıcısı</td><td>Kızamık ve kızamıkçıkta son sınıflandırma</td><td>Laboratuvar sonucu sonrası</td></tr>
+    <tr><td><b>Süreç Kapatma Formu</b></td><td>Yalnız il kullanıcısı</td><td>İnvaziv meningokok, Hib, pnömokok sonucu</td><td>Sen beklerken "inceleme devam ediyor"</td></tr>
+    <tr><td><b>KRT ekranları</b></td><td>Hekim / aşı birimi (HBYS)</td><td>Isırık bilgisi ve her dozun izlemi</td><td>4 doz = 1 bildirim + 4 izlem</td></tr>
+    <tr><td><b>Günlük İzlem Formu</b></td><td>Yalnız talimatla</td><td>Sendromların toplu sayıları</td><td>Deprem, uzun veri kesintisi</td></tr>
+  </tbody></table></div>
+
+  <h2>Form nasıl doldurulur?</h2>
+  <ol class="adimlar">
+    <li><b>Hazırlan.</b> Hastanın dosyası, laboratuvar sonucu ve aşı bilgisi önünde olsun. Telefonla soracağın soruları not et.</li>
+    <li><b>Aç.</b> Vaka sayfası → İş ve İşlemler Listesi → formun satırındaki işlem düğmesi.</li>
+    <li><b>Soru türünü tanı.</b> Zorunlu sorular boş geçilemez. Bazı sorular önceki yanıta göre açılır; "yatış yok" dersen yatış tarihi sorulmaz.</li>
+    <li><b>Bilmediğini uydurma.</b> "Bilinmiyor" seçeneği varsa onu seç, yoksa hekime sor.</li>
+    <li><b>Kaydet, sonra onayla.</b> Kaydettiğin formu üç gün düzenleyebilirsin. Üç günden sonra kendiliğinden onaylanır ve kilitlenir.</li>
+    <li><b>Süreci kapat.</b> Form dolunca vaka kendiliğinden bitmez; nedenini seçip sonlandır.</li>
+  </ol>
+
+  <h2>Suçiçeği formu, adım adım</h2>
+  <div class="iki">
+    <div class="kart"><h3>Hasta yatmadıysa</h3><ol class="adimlar sik"><li>Formu aç.</li><li>İlk soruda <b>"yatış yok"</b> seçeneğini işaretle.</li><li>Kalan soruları boş bırak, kaydet.</li><li>Süreci "İnceleme tamamlandı" ile kapat.</li></ol></div>
+    <div class="kart"><h3>Hasta yattıysa</h3><ol class="adimlar sik"><li>Taburcu, sevk ya da vefatı bekle.</li><li>Beklerken süreci "İnceleme devam ediyor" yap, hatırlatıcı kur.</li><li>Sonuç belli olunca bütün formu doldur.</li><li>Süreci "İnceleme tamamlandı" ile kapat.</li></ol></div>
+  </div>
+  <p class="soluk">Kaynak: İZCİ duyurusu, 16.01.2025; uygulama 17.01.2025'te başladı.</p>
+
+  <h2>Hangi hastalıkta ne gerekir?</h2>
+  <p>76 hastalığın tamamı için <a href="#/matris">Ne gerekir? tablosu</a>na bak.</p>
+  <div class="not dikkat"><b>Forma yazılan bilgi hastanın sağlık verisidir.</b> Boş formu yazdırıp ortada bırakma, ekran görüntüsünü mesajlaşma uygulamasına atma.</div>
+</section>
+
+<!-- ======================= HBYS ======================= -->
+<section class="sayfa" id="p-hbys" data-ad="HBYS (Fonet) adımları">
+  <h1>HBYS (Fonet) adımları</h1>
+  <p class="giris">Bakanlık bütün HBYS'lerde aynı zorunlu ekranları ister. Fonet'teki menü adları sürüme göre değişebilir; burada ekranın görevi anlatılıyor. Bulamadığında firmaya bu adla sor.</p>
+
+  <h2 id="hbys-bildirim" data-k="Bildirim">Bildirim nasıl doğar?</h2>
+  <ol class="adimlar">
+    <li><span class="kim hekim">Hekim</span> Muayenede bildirimi zorunlu bir tanı kodu girer (örnek: B01.9).</li>
+    <li><span class="kim">Sistem</span> "Bu tanı bildirimi zorunlu hastalıktır" uyarısı çıkar ve <b>Bulaşıcı Hastalık Bildirim Ekranı</b> açılır.</li>
+    <li><span class="kim hekim">Hekim</span> Üç zorunlu alanı doldurur: <b>vaka tipi</b>, <b>belirtilerin başlama tarihi</b>, <b>tanı zamanı</b>.</li>
+    <li><span class="kim">Sistem</span> Kimlik, kurum, hekim ve tanı bilgisi kendiliğinden gelir. Bildirim tamamlanmadan bu tanıyla muayeneye devam edilemez.</li>
+    <li><span class="kim sen">Sen</span> Kayıt, kurumdaki sürveyans sorumlusunun listesine düşer. Kontrol eder, gönderimi izlersin.</li>
+  </ol>
+
+  <div class="ekran"><div class="ekranbas">Örnek: bulaşıcı hastalık bildirim ekranı <span>alanlar gerçek, kayıt uydurma</span></div>
+    <div class="form">
+      <div class="oto"><label>Kurum, hekim, kimlik</label><b>Sistemden gelir</b></div>
+      <div class="oto"><label>Tanı adı ve kodu</label><b>Varisella, komplikasyonsuz · B01.9</b></div>
+      <div class="oto"><label>Kayıtlı ikamet adresi</label><b>Sistemden gelir</b></div>
+      <div class="hek"><label>Vaka tipi *</label><b>Olası</b></div>
+      <div class="hek"><label>Belirtilerin başlama tarihi *</label><b>18.12.2026</b></div>
+      <div class="hek"><label>Tanı zamanı *</label><b>20.12.2026 10.40</b></div>
+      <div class="ben"><label>Beyan adresi</label><b>Şu an kaldığı yer</b></div>
+      <div class="ben"><label>Telefon</label><b>Güncel numara</b></div>
+    </div>
+    <p><span class="kutucuk oto"></span> Sistem &nbsp; <span class="kutucuk hek"></span> Yalnız hekim değiştirir &nbsp; <span class="kutucuk ben"></span> Sen de düzeltebilirsin</p></div>
+
+  <h2 id="hbys-liste">Senin listen: her gün yapacağın</h2>
+  <p>Listenin resmî adı "BZBH Kurum Bildirim Listesi"dir. Fonet'te bildirimi zorunlu hastalıklar ya da sürveyans sorumlusu ekranı olarak ara.</p>
+  <ol class="adimlar">
+    <li><b>Tarih aralığını</b> dün ve bugün olarak seç.</li>
+    <li><b>Tanıyı teyit et.</b> Kod ile hastanın durumu uyuşuyor mu? B03, A82, A00, A35, A80, U07.1 ve U07.2 görürsen hekimi hemen ara.</li>
+    <li><b>Hasta bilgisine bak.</b> Beyan adresi ve telefon dolu mu? Boşsa hastadan ya da kabulden al, yaz.</li>
+    <li><b>Tarih mantığını kontrol et.</b> Belirti tarihi tanı zamanından önce olmalı. Tanı saati 00.00 ise düzelttir.</li>
+    <li><b>Gönderim durumunu</b> gör: gönderildi, bekliyor, hatalı. Hatalıysa metnini oku.</li>
+    <li><b>SYS takip numarası</b> gelmişse iş tamam. Özellikli vakada bunu telefonla ihbar izler.</li>
+    <li><b>Gün sonunda</b> bekleyen kayıt kalmaz. Gönderilemeyen listede durur; ertesi güne not bırak.</li>
+  </ol>
+
+  <h2 id="hbys-duzelt" data-k="Düzeltme">Kayıt düzeltme: hangi durumda ne gönderilir?</h2>
+  <div class="tablokap"><table><thead><tr><th>Ne değişti?</th><th>Kim yapar?</th><th>Ne gönderilir?</th></tr></thead><tbody>
+    <tr><td>Telefon ya da beyan adresi</td><td><span class="kim sen">Sen</span></td><td>Düzelt, bildirimi yeniden gönder</td></tr>
+    <tr><td>Vaka tipi yükseldi (olası → kesin)</td><td><span class="kim hekim">Hekim</span></td><td>Yalnız yeni bildirim paketi</td></tr>
+    <tr><td>Vaka tipi düştü (kesin → olası)</td><td><span class="kim hekim">Hekim</span></td><td>Önce silme paketi, sonra yeni bildirim</td></tr>
+    <tr><td>Tanı yanlış, doğrusu da bildirimi zorunlu</td><td><span class="kim hekim">Hekim</span> + <span class="kim sen">Sen</span></td><td>Silme paketi → muayene tanısı düzeltilir → yeni bildirim</td></tr>
+    <tr><td>Tanı yanlış, doğrusu bildirimlik değil</td><td><span class="kim hekim">Hekim</span> + <span class="kim sen">Sen</span></td><td>Silme paketi → muayene tanısı düzeltilir</td></tr>
+  </tbody></table></div>
+  <div class="not dikkat"><b>En sık yanılgı.</b> Yalnız HBYS ekranında değiştirip "kaydet" demek yetmez. Paket gönderilmedikçe e-Nabız ve İZCİ eski bilgiyi gösterir. Bilgi işlemle konuşurken: bildirim paketi <b>214</b>, silme paketi <b>200</b>.</div>
+
+  <h2 id="hbys-lab" data-k="Laboratuvar">Laboratuvarı karşılaştırmak</h2>
+  <p>Kaçağın en çok çıktığı yer: laboratuvar pozitif der, hastanın tanısı "ateş" olarak kalır.</p>
+  <ol class="adimlar">
+    <li>Laboratuvardan günlük pozitif listesi iste: HBsAg ile anti-HBc IgM, anti-HCV, anti-HAV IgM, Rose Bengal ve Brucella aglütinasyonu, dışkı kültürü, ARB, kan kültürü, kızamık ve kızamıkçık IgM, HIV.</li>
+    <li>Her satır için HBYS bildirim listende karşılığını ara.</li>
+    <li>Karşılığı yoksa isteği yapan hekimi ara. Sonuç tek başına tanı değildir; kararı hekim verir.</li>
+    <li>Etken bildirimi (Salmonella, Shigella, norovirüs, rotavirüs…) laboratuvar uzmanının ekranından yapılır. Senin listende görünüyor mu, bak.</li>
+    <li>Kızamık, KKKA, meningokok gibi sonuçlar günlük listeyi beklemez. <a href="#/pozitif">Pozitif çıkınca kim aranır?</a></li>
+  </ol>
+
+  <h2 id="hbys-firma" data-k="Çağrı açma">Fonet'e çağrı açarken</h2>
+  <p>Şunları yazarsan aynı gün yanıt alma olasılığın artar:</p>
+  <ul class="liste"><li>Hangi ekran, hangi düğme, saat kaçta</li><li>Hata metninin tamamı (kopyala ya da ekran görüntüsü, hasta adını kapat)</li><li>SYS takip numarası ve paket kodu (214 bildirim, 200 silme)</li><li>Tek kayıtta mı, hepsinde mi?</li></ul>
+  <button class="dugme" data-is="metin" data-m="firma">Hazır çağrı metnini kopyala</button>
+</section>
+
+<!-- ======================= ABE ======================= -->
+<section class="sayfa" id="p-abe" data-ad="ABE ve C sinyalleri">
+  <h1>ABE ve C sinyalleri</h1>
+  <p class="giris">C4 geldiğinde panik yok, boş vermek de yok. Bu sayfa sinyalin ne olduğunu, grafiği nasıl okuyacağını ve sırayla ne yapacağını anlatır.</p>
+
+  <h2 id="abe-nedir">ABE nedir?</h2>
+  <p><b>Akut Barsak Enfeksiyonu.</b> İshal, kusma, mide–bağırsak iltihabı. Üç kod toplanır: <b>A09</b> (bulaşıcı ishal), <b>K52</b> (diğer mide–bağırsak iltihapları), <b>R11</b> (bulantı ve kusma). Kirli su ve bozuk gıda önce burada kendini gösterir.</p>
+  <p>Bu hastalar tek tek bildirilmez. Acildeki sayıları her gün otomatik toplanır; İZCİ içindeki <b>Hızlı Sinyal Tespit Sistemi (HSTS)</b> bugünü geçmişle karşılaştırır. Aynı yöntemle beş grup izlenir:</p>
+  <div class="tablokap"><table><thead><tr><th>Grup</th><th>Sayıyı ne artırır?</th><th>Aklına ilk ne gelsin?</th></tr></thead><tbody>
+    <tr><td><b>ABE</b></td><td>İshal, kusma</td><td>Su, düğün yemeği, okul yemekhanesi, norovirüs</td></tr>
+    <tr><td><b>Grip benzeri hastalık</b></td><td>Ateş ve öksürük</td><td>Mevsim, okul, kışla, bakımevi</td></tr>
+    <tr><td><b>Bulaşıcı akut hepatit</b></td><td>Sarılık</td><td>Hepatit A, su, okul</td></tr>
+    <tr><td><b>Makülopapüler döküntülü</b></td><td>Kabarcıksız kırmızı döküntü</td><td>Kızamık, kızamıkçık</td></tr>
+    <tr><td><b>Veziküllü</b></td><td>İçi sulu döküntü</td><td>Suçiçeği, el-ayak-ağız hastalığı</td></tr>
+  </tbody></table></div>
+  <div class="not dikkat"><b>Yalnız acil servis verisi.</b> Poliklinikteki ishaller HSTS grafiğine girmez. "Bizde daha çok hasta vardı" diyorsan nedeni budur.</div>
+
+  <h2 id="abe-grafik" data-k="Grafiği oku">Grafiği aç ve oku</h2>
+  <ol class="adimlar">
+    <li>Sol menüden <b>Raporlar → Analiz Raporları</b>.</li>
+    <li>İlk kutudan sendromu seç: <b>ABE</b>.</li>
+    <li>İkinci kutudan analizi seç: hastane kullanıcısında <b>HSTS-Veriyi Gönderen Kurum-Gün</b> çıkar; ilçe ve ilde İlçe-Gün, İl-Gün seçenekleri de olur.</li>
+    <li>Üçüncü kutudan ilçeyi, dördüncüden kurumunu seç. Grafik kendiliğinden gelir.</li>
+    <li>Fareyi çizginin üstüne götür: <b>Tarih, Ortalama, Vaka Sayısı</b> görünür. Alttaki kaydırma çubuğuyla dönemi daralt.</li>
+  </ol>
+  <div class="kart"><h3>Örnek grafik</h3><div id="ornekGrafik"></div>
+    <ul class="liste sik"><li><b>Kırmızı çizgi:</b> o günkü acil başvurusu.</li><li><b>Mavi çizgi:</b> son günlerin ortalaması, yani "olağan" düzey.</li><li><b>Kırmızı daire C4</b> ve <b>çerçeveli kutu C1, C2, C3:</b> eşiğin aşıldığı gün. "C2-C3" yazıyorsa ikisi birden aşılmıştır.</li><li>İZCİ'de başlığın yanında <b>Analiz Yapılma Zamanı</b> yazar; analiz gece çalışır. Sabah baktığında dünü görürsün.</li></ul></div>
+  <p>Grafik açmadan toplu bakmak için <b>Raporlar → Analiz Sonuç Listesi</b>: tarih aralığı ve sendromu seç, sinyal çıkan günler listelenir.</p>
+
+  <h2 id="abe-c1c4" data-k="C1–C4 farkı">C1, C2, C3, C4 arasındaki fark</h2>
+  <div class="tablokap"><table><thead><tr><th>Sinyal</th><th>Neye bakar?</th><th>En az veri</th><th>Senin için anlamı</th></tr></thead><tbody>
+    <tr><td><span class="sinyal">C1</span></td><td>En hızlı uyarı. Dünün sayısı son bir haftaya göre yüksek mi?</td><td>7 gün</td><td>Not et, ertesi güne bak</td></tr>
+    <tr><td><span class="sinyal">C2</span></td><td>Orta duyarlı. Artışın hızını ve tepe noktasını gösterir</td><td>10 gün</td><td>Kayıtları aç, ortak yer ara</td></tr>
+    <tr><td><span class="sinyal">C3</span></td><td>Yavaş yavaş, birkaç gün süren artış</td><td>10 gün</td><td>Sinsi artış; son 3 günü birlikte incele</td></tr>
+    <tr><td><span class="sinyal c4">C4</span></td><td>En dengeli uyarı. Hafta sonu düşük, hafta başı yüksek sayıların arasında gizlenen artışı kaçırmaz</td><td>63 gün</td><td><b>Aynı gün değerlendir ve yaz</b></td></tr>
+  </tbody></table></div>
+  <p>Kısaca: C1 "bir şey olabilir", C4 "hafta gününün etkisini de hesaba kattım, yine de fazla" der. C1, C2 ve C3 birlikte yandıysa artış hem ani hem süreklidir.</p>
+  <div class="not"><b>C4 = salgın değildir.</b> Neden dört olabilir: gerçek salgın, mevsimsel artış, veri yığılması, kod alışkanlığının değişmesi. İşin hangisi olduğunu bulmak.</div>
+
+  <h2 id="abe-c4" data-k="C4 geldi">C4 geldi, ne yapacağım?</h2>
+  <div class="evreler">
+    <div class="evre"><h3>İlk 15 dakika<small>Veri doğru mu?</small></h3><ol class="adimlar sik">
+      <li>Grafikte sinyalin üstüne gel; <b>tarih, vaka sayısı, ortalama</b> yaz.</li>
+      <li>Önceki günlere bak: birden sıfır ya da çok düşük mü? Öyleyse veri kesilmiş, sonra yığılmış olabilir.</li>
+      <li>HBYS'den o günün acil muayenelerini <b>A09, K52, R11</b> ile listele.</li>
+      <li>Aynı kişi iki kez geçiyorsa bire indir. Muayene tarihi gerçekten o gün mü?</li></ol></div>
+    <div class="evre"><h3>İlk 1 saat<small>Ortak nokta var mı?</small></h3><ol class="adimlar sik">
+      <li><b>Yer:</b> aynı köy, mahalle, okul, yurt, iş yeri, düğün?</li>
+      <li><b>Zaman:</b> şikâyetler aynı saatlerde mi başlamış?</li>
+      <li><b>Kişi:</b> hep çocuk mu, bir aile mi, işçi grubu mu?</li>
+      <li><b>Belirti:</b> kusma mı ishal mi önde? Kan, ateş var mı?</li>
+      <li>Nöbetçi hekime ve acil sorumlusuna sor: "Dikkatinizi çeken bir şey oldu mu?"</li>
+      <li>Bulaşıcı akut hepatit ve diğer sendrom grafiklerine de bak.</li></ol></div>
+    <div class="evre"><h3>Aynı gün<small>Haber ver, örnek al</small></h3><ol class="adimlar sik">
+      <li><b>Ortak nokta varsa</b> İlçe Sağlık'ı telefonla ara: yer, sayı, başlangıç saati, belirti. Beklemeden.</li>
+      <li>Hekimden dışkı örneği istemesini rica et; ilk hastalardan, antibiyotikten önce.</li>
+      <li>Vaka listesini (linelist) başlat: yaş, cinsiyet, adres, meslek, başlangıç saati, belirti, içtiği su, yediği yemek.</li>
+      <li>Su şüphesinde örnek <b>klorlamadan önce</b> alınır; bunu ilçeye hatırlat.</li>
+      <li><b>Ortak nokta yoksa</b> gün içinde yeni başvuruları izle, öğleden sonra bir daha say.</li></ol></div>
+    <div class="evre"><h3>12–24 saat<small>Düşüyor mu?</small></h3><ol class="adimlar sik">
+      <li>Ertesi günün sayısına bak. Düştüyse nedenini yaz, dosyala.</li>
+      <li>Düşmediyse geçmiş <b>en az 3 yılın</b> aynı dönemiyle karşılaştır: mevsimsel mi?</li>
+      <li>İlçe, Çevre Sağlığı'ndan su verisini ister: serbest klor, mikrobiyoloji.</li>
+      <li>Adresleri haritada üst üste koy; aynı su deposuna mı denk geliyor?</li>
+      <li>Artış sürüyorsa <a href="#/salgin">salgın incelemesine</a> geçilir.</li></ol></div>
+    <div class="evre"><h3>Kapanış<small>Yaz ve sakla</small></h3><ol class="adimlar sik">
+      <li>Sonuç ne olursa olsun bir <b>değerlendirme notu</b> yaz. Aşağıdaki kutu hazırlar.</li>
+      <li>Notta beş şey olsun: sinyal, bakılan kayıtlar, bulunan, haber verilen kişi ve saat, karar.</li></ol></div>
+  </div>
+  <div class="not ornek"><b>Örnek.</b> C4, 19 vaka, ortalama 8. Kayıtlarda 11 kişi aynı köyden, şikâyetler cumartesi akşamı başlamış, köyde düğün varmış. Sabah 09.20'de ilçeye telefon, örnek, vaka listesi. <a href="#/olaylar/o1">Olayın tamamı</a> · <a href="#/olaylar/o2">Salgın çıkmayan C4</a></div>
+
+  <h2 id="abe-yardimci" data-k="Karar yardımcısı">C4 karar yardımcısı</h2>
+  <p>Soruları yanıtla; ne yapman gerektiğini ve kime haber vereceğini söyler.</p>
+  <div class="kart" id="c4Yardimci"></div>
+
+  <h2 id="abe-not" data-k="Değerlendirme notu">Değerlendirme notu hazırla</h2>
+  <div class="kart"><div class="alanlar" id="notAlan"></div><pre class="cikti" id="notCikti" tabindex="0"></pre><button class="dugme" data-is="notkopya">Notu kopyala</button> <button class="dugme ince" data-is="notcizelge">Çizelgedeki olay günlüğüne ekle</button></div>
+
+  <h2 id="abe-dene" data-k="Sinyali dene">Sinyali kendin üret</h2>
+  <p>Son üç günün sayısını değiştir, hangi sinyalin yandığını gör. C1–C3 uluslararası EARS yöntemiyle hesaplanır. C4 için İZCİ'nin formülü yayımlanmadığından burada "son 9 haftanın aynı günü" karşılaştırması kullanıldı.</p>
+  <div class="kart"><div class="alanlar" id="simAlan"></div><div id="simGrafik"></div><div id="simSonuc" class="simsonuc" aria-live="polite"></div>
+  <p class="soluk kucuk">Öğretici canlandırma. İZCİ'nin gerçek sonucunun yerine geçmez.</p></div>
+
+  <h2 id="abe-etken" data-k="Etken tablosu">Kuluçka süresi etkeni ele verir</h2>
+  <p>Ortak yemekten kaç saat sonra hastalandılar? Süre, laboratuvardan önce ipucu verir. Bilgiler genel tıbbi bilgidir, tanı için değil yön bulmak içindir.</p>
+  <div class="tablokap"><table><thead><tr><th>Etken</th><th>Kuluçka</th><th>Belirgin özellik</th><th>Sık kaynak</th></tr></thead><tbody id="etkenTablo"></tbody></table></div>
+</section>
+
+<!-- ======================= HASTALIKLAR ======================= -->
+<section class="sayfa" id="p-hastaliklar" data-ad="Hastalık kartları">
+  <h1>Hastalık kartları</h1>
+  <p class="giris">Her kartta hastalığın tanımı ve örnek hastası, senin işin, bulaşma riski, gün gün seyir, tanı, tedavi, önlem ve "yapılmazsa ne olur" var. Adı belli değilse <a href="#/bul">belirtiden bul</a>.</p>
+  <div class="suzgec" id="hastaSuzgec"></div>
+  <div class="kartlar" id="hastaKartlar"></div>
+  <article class="hastadetay" id="hastaDetay" hidden></article>
+</section>
+
+<!-- ======================= BELİRTİDEN BUL ======================= -->
+<section class="sayfa" id="p-bul" data-ad="Belirtiden bul">
+  <h1>Belirtiden bul</h1>
+  <p class="giris">Hastada gördüğünü ve öyküsünü işaretle. Uyan hastalıkları sıralar, bir de neyi sorman gerektiğini söyler. Tanıyı hekim koyar.</p>
+  <div class="suzgec"><span class="soluk">Örnekle dene:</span><div class="cipler" id="bulHazir"></div><button class="dugme ince" data-is="bultemizle">Temizle</button></div>
+  <div class="bulduzen"><div class="kart" id="bulAlan"></div><div id="bulSonuc" aria-live="polite"></div></div>
+</section>
+
+<!-- ======================= KARŞILAŞTIR ======================= -->
+<section class="sayfa" id="p-kiyas" data-ad="Hastalıkları karşılaştır">
+  <h1>Hastalıkları karşılaştır</h1>
+  <p class="giris">Birbirine karışan iki ya da üç hastalığı yan yana gör.</p>
+  <div class="alanlar" id="kiyasSec"></div>
+  <p class="soluk kucuk">Sık karıştırılanlar</p><div class="cipler" id="kiyasHazir"></div>
+  <div class="tablokap" id="kiyasTablo"></div>
+</section>
+
+<!-- ======================= AŞI ======================= -->
+<section class="sayfa" id="p-asi" data-ad="Aşı ve bulaşma">
+  <h1>Aşı olursa ne olur, olmazsa ne olur?</h1>
+  <p class="giris">100 kişilik bir okula bir hasta geldi. Aşılı sayısını ve önlemi değiştir, kaç kişinin hastalanacağını gör.</p>
+  <h2 id="asi-deneme">Dene</h2>
+  <div class="kart"><div class="alanlar"><label>Hastalık <select id="yhHastalik"></select></label><label><span>Aşılı kişi: <b id="yhAsiD"></b></span><input type="range" id="yhAsi" min="0" max="100" value="95"></label><label><span>Evde tutma ve ayrı oda ile azalan temas: <b id="yhOnlemD"></b></span><input type="range" id="yhOnlem" min="0" max="80" step="5" value="0"></label></div></div>
+  <div id="yhSonuc" aria-live="polite"></div>
+  <p class="soluk kucuk">Öğretmek için basitleştirilmiş hesaptır (salgının son büyüklüğü denklemi): herkes birbiriyle eşit karşılaşır, kimse hastalığı önceden geçirmemiştir. Gerçek okulda sayı genellikle daha düşük olur. Karar vermek için kullanma.</p>
+  <h2 id="asi-esik" data-k="Durduran oran">Salgını durduran aşılı oranı</h2>
+  <div class="tablokap"><table><thead><tr><th>Hastalık</th><th>Bir hasta kaç kişiye bulaştırır? (R0)</th><th>Aşının koruması (yaklaşık)</th><th>Gereken aşılı oranı</th></tr></thead><tbody id="modelTablo"></tbody></table></div>
+  <p class="soluk kucuk">R0, kimsenin bağışık olmadığı topluluktaki değerdir; kaynaklarda farklı aralıklar verilir. Gereken oran, aralığın ortasıyla hesaplandı.</p>
+  <h2 id="asi-takvim" data-k="Aşı takvimi">Çocukluk dönemi aşı takvimi</h2>
+  <p>Vaka formunda "aşı durumu" sorulur. Doğum tarihini yaz; hangi aşıların yapılmış olması gerektiğini gör, sonra aşı kartıyla karşılaştır.</p>
+  <div class="alanlar"><label>Çocuğun doğum tarihi <input type="date" id="asDogum"></label></div><p id="asDurum" class="uyariyazi" role="status"></p>
+  <div class="tablokap"><table><thead><tr><th>Zaman</th><th>Aşı</th><th>Neye karşı?</th><th>Tarih</th></tr></thead><tbody id="asTablo"></tbody></table></div>
+  <ul class="liste sik soluk"><li><b>Altılı karma</b>: difteri, boğmaca, tetanoz, çocuk felci, Hib, hepatit B. <b>KPA</b>: pnömokok. <b>KKK</b>: kızamık, kızamıkçık, kabakulak. <b>OPA</b>: ağızdan çocuk felci. <b>BCG</b>: verem.</li><li>Suçiçeğinin ikinci dozu 1 Eylül 2026'da eklendi; 49–72 aylık çocuklara yakalama aşısı yapılıyor.</li><li>"Yapılmış olmalı" yalnız takvime göredir. Yapılıp yapılmadığını aile hekiminden ve aşı kartından doğrula. Eksik aşının planını aşı birimi yapar.</li></ul>
+</section>
+
+<!-- ======================= SORU KARTLARI ======================= -->
+<section class="sayfa" id="p-kartlar" data-ad="Soru kartları">
+  <h1>Soru kartları</h1>
+  <p class="giris">Soruyu oku, cevabı içinden söyle, sonra bak. Bildiğin kart gittikçe seyrek sorulur, bilemediğin aynı turda geri gelir. Günde 5 dakika yeter.</p>
+  <div class="alanlar"><label>Deste <select id="kaDeste"></select></label></div>
+  <div class="kartbas"><span class="sayac" id="kaSayac"></span></div><div class="ilerleme"><i id="kaCubuk"></i></div>
+  <div id="kaAlan" aria-live="polite"></div>
+</section>
+
+<!-- ======================= MATRİS ======================= -->
+<section class="sayfa" id="p-matris" data-ad="Ne gerekir? tablosu">
+  <h1>Hangi hastalıkta ne gerekir?</h1>
+  <p class="giris">Bakanlığın 2018 tarihli Mücadele Rehberi'ndeki tablo. Bildirim hepsinde gerekir; buradaki sütunlar bildirimden sonraki işlerdir.</p>
+  <div class="suzgec"><input type="search" id="matrisAra" placeholder="Hastalık adı yaz" aria-label="Tabloda ara"><label><input type="checkbox" id="matrisIhbar"> Yalnız telefonla ihbar gerekenler</label><span class="sayac" id="matrisSayac"></span></div>
+  <div class="tablokap"><table class="matris"><thead><tr><th>Hastalık</th><th>Saha incelemesi</th><th>Vaka incelemesi</th><th>Salgın incelemesi</th><th>İhbar (telefon)</th></tr></thead><tbody id="matrisTablo"></tbody></table></div>
+  <ul class="liste sik soluk"><li><b>Tek vakada</b>: bir tek vaka bile salgın gibi incelenir ve ihbar edilir.</li><li>Salgın sütunundaki "Evet" çoğu hastalıkta vaka artışı ya da kümelenme olduğunda uygulanır. ¹ işareti kaynakta ayrıca bu koşulu belirtir.</li><li>Suçiçeğinde tablo "vaka incelemesi: hayır" der; 17.01.2025'ten beri İZCİ Vaka İnceleme Formu da ister (yatan ve vefat edende tamamı, yatmayanda yalnız "yatış yok").</li><li>* Kuduz riskli temasta saha incelemesi koşulludur. İZCİ'deki KRT saha inceleme formu 04.01.2020'de kaldırıldı.</li><li>Olağan dışı hayvan hastalığı salgınlarında ve sebebi bilinmeyen kümelenmelerde de ihbar gerekir.</li><li>Tablo 2018 tarihli; Bakanlık güncelleme çalışmasının sürdüğünü yazıyor. COVID-19 ve mpox tabloda yok.</li></ul>
+</section>
+
+<!-- ======================= ICD ======================= -->
+<section class="sayfa" id="p-icd" data-ad="Tanı kodu arama">
+  <h1>Bildirimi zorunlu tanı kodları</h1>
+  <p class="giris">Kod bu listedeyse HBYS bildirim ekranını açmalıdır. Kaynak: Bakanlığın BZBH ICD-10 listesi, güncelleme 02.07.2025.</p>
+  <div class="suzgec"><input type="search" id="icdAra" placeholder="Kod ya da hastalık: B01, tifo, menenjit" aria-label="Kod ara"><span class="sayac" id="icdSayac"></span></div>
+  <div class="tablokap uzun"><table><thead><tr><th>Kod</th><th>Hastalık</th><th>Tanı adı</th></tr></thead><tbody id="icdTablo"></tbody></table></div>
+  <h2>Karıştırılan kodlar</h2>
+  <div class="tablokap"><table><thead><tr><th>Girilen</th><th>Aslında ne?</th><th>Büyük olasılıkla istenen</th></tr></thead><tbody>
+    <tr><td><b>B03</b></td><td>Çiçek; dünyadan silinmiş</td><td>B01.9 Suçiçeği</td></tr>
+    <tr><td><b>B04</b></td><td>Mpox</td><td>B01.9 Suçiçeği</td></tr>
+    <tr><td><b>A82</b></td><td>Kuduz hastalığı</td><td>Kuduz Riskli Temas</td></tr>
+    <tr><td><b>A00</b></td><td>Kolera</td><td>A09 ishal</td></tr>
+    <tr><td><b>A35</b></td><td>Tetanoz hastalığı</td><td>Yaralanma ve aşı uygulama kodu</td></tr>
+    <tr><td><b>B16.9</b></td><td>Akut hepatit B</td><td>Taşıyıcılık ya da kronik hepatit kodu</td></tr>
+    <tr><td><b>A01.0</b></td><td>Tifo; yalnız Widal'e dayanıyorsa kuşkulu</td><td>Hekim kültürle birlikte değerlendirir</td></tr>
+    <tr><td><b>U07.1</b></td><td>İZCİ listesinde MERS-CoV</td><td>U07.3 COVID-19</td></tr>
+    <tr><td><b>U07.2</b></td><td>İZCİ listesinde kuş gribi</td><td>U07.3 COVID-19</td></tr>
+    <tr><td><b>B55.0</b></td><td>Kala-azar (iç organ)</td><td>B55.1 Şark çıbanı</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ======================= KUDUZ ======================= -->
+<section class="sayfa" id="p-kuduz" data-ad="Kuduz riskli temas">
+  <h1>Kuduz riskli temas (KRT)</h1>
+  <p class="giris">Isırılan kişiye hastalık tanısı değil, risk kaydı açılır. Amaç dozların eksiksiz ve gününde bitmesidir.</p>
+
+  <h2>Kişi geldiğinde sıra</h2>
+  <ol class="adimlar">
+    <li><span class="kim hekim">Hekim / hemşire</span> Yara hemen <b>bol akan su ve sabunla</b> yıkanır. Üzerinden zaman geçmiş olsa da yapılır.</li>
+    <li><span class="kim hekim">Hekim</span> Temas kategorisini belirler; aşı, immünglobulin ve tetanoz kararını verir.</li>
+    <li><span class="kim hekim">Hekim</span> Tanıyı <b>Kuduz Riskli Temas</b> olarak girer. A82 (Kuduz) değil.</li>
+    <li><span class="kim hekim">Hekim</span> <b>KRT Bildirim Ekranı</b>nı doldurur: temas tarihi, olayın yeri, temas tipi, hayvan bilgisi, yara bakımı, antiserum, tetanoz, planlanan aşı şeması, telefon, adres.</li>
+    <li><span class="kim">Aşı birimi</span> Dozu yapar, <b>Kuduz Profilaksi İzlem Ekranı</b>na ve Aşı Takip Sistemi'ne (ATS) işler.</li>
+    <li><span class="kim sen">Sen</span> Bildirimin gittiğini, dozun göründüğünü, sıradaki günün doğru hesaplandığını kontrol edersin.</li>
+  </ol>
+
+  <h2 id="kuduz-kategori" data-k="Kategori">Kategori ve yaklaşım</h2>
+  <div class="tablokap"><table><thead><tr><th>Kategori</th><th>Temas</th><th>Rehberin önerdiği</th></tr></thead><tbody>
+    <tr><td><b>I</b></td><td>Dokunma, besleme, sağlam derinin yalanması</td><td>İşlem gerekmez</td></tr>
+    <tr><td><b>II</b></td><td>Deri altına geçmeyen sıyrık, <b>kanamasız</b> küçük tırmalama</td><td>Hayvan aşılıysa ya da sağlıklı ve gözlenebiliyorsa 10 gün gözlem. Gözlenemiyorsa aşı (immünglobulin gerekmez)</td></tr>
+    <tr><td><b>III</b></td><td>Deriyi geçen ısırık ya da tırmalama, açık yaraya veya mukozaya salya; baş, boyun, parmak ucu</td><td>Aşılı hayvanda 10 gün takip. Aşısız ya da bilinmiyorsa hemen aşı ve takip. Gözlenemiyorsa aşı + immünglobulin</td></tr>
+    <tr><td><b>IV</b></td><td>Kurt, tilki, çakal gibi yabani hayvanla riskli temas</td><td>Hemen aşı + immünglobulin</td></tr>
+  </tbody></table></div>
+  <ul class="liste sik"><li>10 günlük gözlem kedi ve köpek içindir; bu sürede sağlıklı kalırsa aşılama durdurulur.</li><li>Gözlemdeki hayvan ölür, kaçar ya da hastalık belirtisi gösterirse karar yeniden verilir; hemen hekime haber ver.</li><li>İmmünglobulin ilk dozdan en geç <b>7 gün</b> içinde yapılır; sonrasında yapılmaz.</li><li>Daha önce tam aşılanmış sağlıklı kişide iki doz (0. ve 3. gün) yeterlidir, immünglobulin gerekmez.</li><li>Kişi arada bırakıp dönerse şemaya <b>kaldığı yerden</b> devam edilir, baştan başlanmaz.</li></ul>
+  <p class="soluk">Kaynak: HSGM Kuduz Profilaksi Rehberi, 2019. Özet tablodur; bağışıklığı baskılanmış kişide yaklaşım farklıdır. Karar hekimindir.</p>
+
+  <h2 id="kuduz-takvim" data-k="Doz takvimi">Doz takvimi hesapla</h2>
+  <div class="kart"><div class="alanlar">
+    <label>İlk doz tarihi <input type="date" id="krtTarih"></label>
+    <label>Şema <select id="krtSema"><option value="4">4 doz: 0, 3, 7, 14–28</option><option value="211">2-1-1: 0 (iki doz), 7, 21</option><option value="2">Önceden aşılı: 0, 3</option></select></label></div>
+    <div id="krtSonuc"></div></div>
+
+  <h2 id="kuduz-izlem" data-k="Her sabah">İZCİ'de her sabah</h2>
+  <ol class="adimlar">
+    <li><b>Kuduz Riskli Temas → Pano.</b> Bugün aşısı olan ve geciken sayısını gör.</li>
+    <li><b>Günlük Aşılar.</b> Bugün gelecekleri aşı birimiyle paylaş; gelmeyeni öğleden sonra ara.</li>
+    <li><b>Gecikmiş Aşılar.</b> Önce kişiyi ara. "Oldum" diyorsa ATS kaydı eksiktir, "olmadım" diyorsa hemen çağır.</li>
+    <li><b>Kurum Veri Gönderimi.</b> Haftada bir bak. "Aşı-Net dozu gelmiyor", "eşleşme düşük" ya da "veri gönderimi durdu" uyarısı varsa sorun kişide değil veri akışındadır.</li>
+  </ol>
+  <div class="not"><b>Sayı farkı normaldir.</b> Doz Özeti'nde kişi sayısı doz sayısından az çıkar; bir kişi birkaç doz alır.</div>
+</section>
+
+<!-- ======================= SORUNLAR ======================= -->
+<section class="sayfa" id="p-sorunlar" data-ad="Sorunlar ve çözümler">
+  <h1>Sorunlar ve çözümler</h1>
+  <p class="giris">Belirtisini yaz ya da konu seç. Her çözüm sırayla uygulanır; ilk adım işe yararsa durabilirsin.</p>
+  <div class="suzgec"><input type="search" id="sorunAra" placeholder="Örnek: tutmuyor, mükerrer, kilitli, SMS" aria-label="Sorun ara"><div class="cipler" id="sorunCip"></div></div>
+  <div id="sorunListe"></div>
+</section>
+
+<!-- ======================= PERFORMANS ======================= -->
+<section class="sayfa" id="p-performans" data-ad="Performans oranları">
+  <h1>Performans oranları</h1>
+  <p class="giris">Üç oran var; üçü de senin düzenli çalışmanla yükselir. Hesap makinesine kendi sayını yaz.</p>
+
+  <h2 id="performans-oran" data-k="Bildirim oranı">1. Bildirim oranı</h2>
+  <p>Bildirimi zorunlu tanı konan her muayene için bildirim gitmiş mi? <b>Bildirim sayısı ÷ BZBH tanı sayısı × 100.</b> SİNA'dan izlenir (BZBH Bildirim Oranları).</p>
+  <div class="kart hesap"><div class="alanlar"><label>BZBH tanı sayısı <input type="number" id="hoTani" min="0" value="40"></label><label>Bildirim sayısı <input type="number" id="hoBil" min="0" value="33"></label></div><div id="hoSonuc"></div></div>
+  <div class="tablokap"><table><thead><tr><th>Oran</th><th>&lt;%80</th><th>%80–85</th><th>%85–90</th><th>%90–95</th><th>≥%95</th></tr></thead><tbody><tr><td>İl puanı</td><td>0</td><td>1</td><td>2</td><td>3</td><td><b>4</b></td></tr><tr><td>İlçe puanı</td><td>0</td><td>3</td><td>7</td><td>11</td><td><b>15</b></td></tr></tbody></table></div>
+
+  <h2 id="performans-zaman" data-k="Zamanındalık">2. Zamanındalık (başhekimlik göstergesi)</h2>
+  <p>Tanı konduktan sonra <b>ilk 6 saatte</b> giden bildirimlerin payı. İZCİ → Raporlar → Bildirim Zamanındalık Raporu.</p>
+  <div class="kart hesap"><div class="alanlar"><label>Toplam bildirim <input type="number" id="hzTop" min="0" value="50"></label><label>İlk 6 saatte giden <input type="number" id="hzAlti" min="0" value="44"></label></div><div id="hzSonuc"></div></div>
+  <div class="tablokap"><table><thead><tr><th>Oran</th><th>&lt;%75</th><th>%75–85</th><th>%85–95</th><th>≥%95</th></tr></thead><tbody><tr><td>Puan</td><td>0</td><td>1</td><td>3</td><td><b>4</b></td></tr></tbody></table></div>
+  <ul class="liste sik"><li>Kuduz riskli temas, kronik hepatit B ve C ile sendromik tanılar bu hesaba girmez.</li><li>Silinen, kapatılan ve tekilleştirilen bildirimler hesapta kalır; sonradan silmek geç kaydı kurtarmaz.</li><li>Ayrıntı listesini Excel'e alırsan aynı SYS numarası iki satır olabilir (hastane ve saha süreci). Önce tekilleştir.</li></ul>
+
+  <h2 id="performans-mudahale" data-k="Müdahale oranı">3. Müdahale oranı (ilçe)</h2>
+  <p>İnceleme gereken vakaların ne kadarında iş yapılmış? Aylık, bildirim tarihine göre hesaplanır.</p>
+  <div class="kart hesap"><div class="alanlar" id="hmAlan"></div><div id="hmSonuc"></div></div>
+  <div class="tablokap"><table><thead><tr><th>Oran</th><th>&lt;%75</th><th>%75–90</th><th>≥%90</th></tr></thead><tbody><tr><td>Puan</td><td>0</td><td>1000</td><td><b>2000</b></td></tr></tbody></table></div>
+  <p>O ay inceleme gerektiren vakası olmayan ilçenin oranı %100 sayılır.</p>
+
+  <h2>Oranı yükselten beş alışkanlık</h2>
+  <ol class="adimlar"><li>Listeyi günde iki kez aç: öğlen ve mesai bitiminde.</li><li>Eksiği hekime aynı saatte söyle.</li><li>Tanı saatinin 00.00 girilmesini önle.</li><li>Kontrol muayenesinde aynı BZBH kodunun tekrar girilmesini hekimle konuş.</li><li>Nöbet için <a href="#/yonerge/belgeler">bir sayfalık talimat</a> ve telefon listesi as.</li></ol>
+</section>
+
+<!-- ======================= SALGIN ======================= -->
+<section class="sayfa" id="p-salgin" data-ad="Kümelenme ve salgın">
+  <h1>Kümelenme ve salgın</h1>
+  <p class="giris">Salgın incelemesini ilçe ve il ekibi yürütür. Hastanedeki kişi olarak ilk fark eden, ilk listeyi veren ve sayıyı izleyen sensin.</p>
+
+  <h2>Salgın mı, değil mi?</h2>
+  <p>Belli yer ve zamanda <b>beklenenden çok</b> vaka varsa salgın düşünülür. Sayı sınırı yoktur: kolerada bir vaka, ishalde olağanın üstü yeterlidir.</p>
+  <div class="iki">
+    <div class="kart"><h3>Salgını düşündürür</h3><ul class="liste sik"><li>Aynı okul, köy, düğün, iş yeri</li><li>Şikâyetlerin birkaç saat ya da gün içinde toplanması</li><li>Aynı su ya da yemek</li><li>Beklenmeyen yaş grubu ya da mevsim</li><li>Komşu ilçede de artış</li></ul></div>
+    <div class="kart"><h3>Artış başka nedenle olabilir</h3><ul class="liste sik"><li>Bekleyen kayıtların topluca gönderilmesi</li><li>Yeni hekim, yeni birim, yeni test</li><li>Tanı kodu ya da vaka tanımının değişmesi</li><li>Nüfusun artması: bayram, mevsimlik işçi, festival</li><li>Haber sonrası başvuruların artması</li></ul></div>
+  </div>
+
+  <h2>Adım adım</h2>
+  <ol class="adimlar">
+    <li><b>Doğrula.</b> <span class="kim sen">Sen</span> Kayıtları, tanıyı, tarihleri kontrol et; mükerreri ayıkla.</li>
+    <li><b>Haber ver.</b> <span class="kim sen">Sen</span> İlçe Sağlık, başhekimlik, enfeksiyon kontrol ekibi.</li>
+    <li><b>Ekip kurulur.</b> <span class="kim ilce">İlçe / İl</span> Görev paylaşımı, araç, örnek kapları.</li>
+    <li><b>Vaka tanımı yazılır.</b> <span class="kim ilce">İlçe / İl</span> Kişi + yer + zaman + belirti. Örnek: "19–23 Aralık arasında X köyünde bulunup günde üç ya da daha çok sulu dışkılaması olan herkes."</li>
+    <li><b>Vaka listesi çıkarılır.</b> <span class="kim sen">Sen</span> <span class="kim ilce">İlçe</span> Her satır bir kişi. <button class="dugme ince" data-is="linelist">Boş listeyi indir (Excel'de açılır)</button></li>
+    <li><b>Kişi, yer, zaman yorumlanır.</b> Salgın eğrisi, harita, yaş dağılımı.</li>
+    <li><b>Örnek alınır.</b> Hastadan dışkı ve kan, su (klorlamadan önce), şüpheli gıda.</li>
+    <li><b>Önlem hemen başlar.</b> Kaynak kesinleşmeden de yapılabilecekler vardır: şüpheli suyu içirmemek, yemeği servisten kaldırmak, el yıkama.</li>
+    <li><b>Ön rapor</b> 3 gün içinde yazılır; sonunda salgın inceleme raporu hazırlanır.</li>
+    <li><b>İzlenir.</b> En uzun kuluçka süresi yeni vaka olmadan geçene kadar.</li>
+  </ol>
+
+  <h2>Salgın eğrisinin dili</h2>
+  <div class="iki"><div class="kart"><h3>Tek kaynak, tek an</h3><div id="egri1"></div><p>Hızla yükselir, hızla düşer. Düğün yemeği gibi.</p></div><div class="kart"><h3>Kişiden kişiye</h3><div id="egri2"></div><p>Kuluçka aralığıyla gelen dalgalar. Kızamık, hepatit A gibi.</p></div></div>
+  <p class="soluk kucuk">İki eğri de örnek veridir.</p>
+
+  <h2>Önce inceleme mi, önce önlem mi?</h2>
+  <div class="tablokap"><table><thead><tr><th></th><th>Etken biliniyor</th><th>Etken bilinmiyor</th></tr></thead><tbody>
+    <tr><td><b>Kaynak biliniyor</b></td><td>Önlem hemen, ardından inceleme</td><td>Önlem hemen, inceleme de yoğun</td></tr>
+    <tr><td><b>Kaynak bilinmiyor</b></td><td>İnceleme hemen ve yoğun; ardından önlem</td><td>İnceleme hemen ve yoğun; ardından önlem</td></tr></tbody></table></div>
+  <p class="soluk">Kaynak: Bulaşıcı Hastalıklar ile Mücadele Rehberi, 2018. El yıkama gibi genel önlemler için beklenmez.</p>
+
+  <h2>Atak hızı: hangi yemek?</h2>
+  <p>Yiyenlerde hastalananların oranı, yemeyenlere göre belirgin yüksekse o yemek şüphelidir.</p>
+  <div class="kart hesap"><div class="alanlar"><label>Yiyen kişi <input type="number" id="ahY" value="60" min="0"></label><label>Yiyip hastalanan <input type="number" id="ahYH" value="33" min="0"></label><label>Yemeyen kişi <input type="number" id="ahN" value="40" min="0"></label><label>Yemeyip hastalanan <input type="number" id="ahNH" value="4" min="0"></label></div><div id="ahSonuc"></div></div>
+</section>
+
+<!-- ======================= OLAYLAR ======================= -->
+<section class="sayfa" id="p-olaylar" data-ad="Örnek olaylar">
+  <h1>Örnek olaylar</h1>
+  <p class="giris">Kişiler ve yerler uydurmadır. Önce "ben olsam ne yapardım" diye düşün, sonra adımları aç.</p>
+  <div id="olayListe"></div>
+</section>
+
+<!-- ======================= LİSTELER ======================= -->
+<section class="sayfa" id="p-listeler" data-ad="Kontrol listeleri">
+  <h1>Kontrol listeleri</h1>
+  <p class="giris">İşaretler bu bilgisayarda saklanır. Günlük liste her gün, haftalık her pazartesi, aylık her ayın birinde, altı aylık ocak ve temmuzda, yıllık 1 Ocak'ta sıfırlanır. Yazdırıp duvara asabilirsin.</p>
+  <div class="uc" id="listeAlan"></div>
+</section>
+
+<!-- ======================= ARAÇLAR ======================= -->
+<section class="sayfa" id="p-araclar" data-ad="Araçlar">
+  <h1>Araçlar</h1>
+  <p class="giris">Yazdığın hiçbir şey internete gitmez; hesaplar bu sayfanın içinde yapılır.</p>
+
+  <h2 id="araclar-karsilastir" data-k="Liste karşılaştır">İki listeyi karşılaştır</h2>
+  <p>HBYS'den ve İZCİ'den SYS takip numaralarını kopyala, her satıra bir numara gelecek biçimde yapıştır. Hasta adı yapıştırmana gerek yok.</p>
+  <div class="kart"><div class="iki"><label class="blok">HBYS listesi<textarea id="krA" rows="7" placeholder="Örnek:&#10;SYS1001&#10;SYS1002&#10;SYS1003"></textarea></label><label class="blok">İZCİ / e-Nabız listesi<textarea id="krB" rows="7" placeholder="Örnek:&#10;SYS1002&#10;SYS1003&#10;SYS1003"></textarea></label></div>
+  <button class="dugme" data-is="karsilastir">Karşılaştır</button> <button class="dugme ince" data-is="karsilastirornek">Örnekle dene</button><div id="krSonuc" aria-live="polite"></div></div>
+
+  <h2 id="araclar-vaka">Vaka takvimi</h2>
+  <p>Hastalığı ve başlangıç gününü seç: mikrobu ne zaman aldı, kimlere bulaştırdı, örnek için son gün ne, yeni vaka ne zaman beklenir?</p>
+  <div class="kart"><div class="alanlar"><label>Hastalık <select id="vtHastalik"></select></label><label><span id="vtEtiket">Başlangıç günü</span><input type="date" id="vtTarih"></label></div><div id="vtSonuc"></div></div>
+
+  <h2 id="araclar-bag" data-k="İki vaka bağlantısı">İki vaka birbiriyle bağlantılı mı?</h2>
+  <p>Aynı okuldan ya da köyden iki hasta var. Başlangıç günlerini yaz; tarihler bulaşmaya uyuyor mu, gör.</p>
+  <div class="kart"><div class="alanlar"><label>Hastalık <select id="bgHastalik"></select></label><label>İlk hastanın başlangıcı <input type="date" id="bgA"></label><label>İkinci hastanın başlangıcı <input type="date" id="bgB"></label></div><div id="bgSonuc"></div></div>
+
+  <h2 id="araclar-temasli" data-k="Temaslı izlemi">Temaslı izlem takvimi</h2>
+  <div class="kart"><div class="alanlar"><label>Hastalık <select id="tmHastalik"></select></label><label>Son temas tarihi <input type="date" id="tmTarih"></label></div><div id="tmSonuc"></div></div>
+
+  <h2 id="araclar-kizamik" data-k="Kızamık penceresi">Kızamık bulaştırma penceresi</h2>
+  <div class="kart"><div class="alanlar"><label>Döküntünün başladığı gün <input type="date" id="kzTarih"></label></div><div id="kzSonuc"></div></div>
+
+  <h2 id="araclar-metin">Hazır metinler</h2>
+  <p>Kopyala, köşeli parantezleri doldur, gönder. Mesajlaşma uygulamasına hasta adı ve kimlik numarası yazma.</p>
+  <div id="metinListe"></div>
+</section>
+
+<!-- ======================= DEFTER ======================= -->
+<section class="sayfa" id="p-defter" data-ad="Telefon ve notlar">
+  <h1>Telefon rehberi ve notlar</h1>
+  <p class="giris">Yalnız bu bilgisayarda, bu tarayıcıda saklanır. Hasta bilgisi yazma; görev telefonları ve kendi notların içindir.</p>
+  <div class="kart"><h2>Görev telefonları</h2><div class="tablokap"><table class="telefon"><thead><tr><th>Birim</th><th>Kişi</th><th>Telefon</th></tr></thead><tbody id="telTablo"></tbody></table></div><button class="dugme ince" data-is="telekle">Satır ekle</button> <button class="dugme ince" data-is="yazdir">Yazdır</button></div>
+  <div class="kart"><h2>Notlarım</h2><textarea id="notlarim" rows="10" aria-label="Notlarım" placeholder="Örnek: İl'deki İZCİ yetkilisi çarşamba günleri dışarıda."></textarea><p class="soluk kucuk" id="notDurum"></p></div>
+  <div class="kart"><h2>Yedek ve paylaşım</h2><p>Yedek, işaretlerini, telefonlarını ve notlarını bir dosyaya kaydeder. Paylaşım kopyası rehberin kişisel kayıtların olmadan hâlidir.</p>
+    <button class="dugme" data-is="yedekal">Yedek indir</button> <button class="dugme ince" data-is="yedekyukle">Yedekten yükle</button> <button class="dugme ince" data-is="paylas">Paylaşım kopyası indir</button><input type="file" id="yedekDosya" accept=".json" hidden></div>
+</section>
+
+<!-- ======================= SÖZLÜK ======================= -->
+<section class="sayfa" id="p-sozluk" data-ad="Sözlük">
+  <h1>Sözlük</h1>
+  <p class="giris">Kısaltmalar ve terimler, günlük dille.</p>
+  <div class="suzgec"><input type="search" id="sozlukAra" placeholder="Terim ara" aria-label="Sözlükte ara"></div>
+  <dl class="sozluk" id="sozlukListe"></dl>
+</section>
+
+<!-- ======================= SINAV ======================= -->
+<section class="sayfa" id="p-sinav" data-ad="Mini sınav">
+  <h1>Mini sınav</h1>
+  <p class="giris">Yanlış yaptığında nedenini hemen görürsün, sonda yanlışların bölümleriyle listelenir. Her denemede sorular ve şıkların yeri değişir.</p>
+  <div class="cipler" id="sinavMod" role="group" aria-label="Sınav türü"></div><p class="soluk kucuk" id="sinavEnIyi"></p>
+  <div id="sinavAlan"></div>
+</section>
+
+<!--EKSAYFALAR-->
+
+<!-- ======================= KAYNAKLAR ======================= -->
+<section class="sayfa" id="p-kaynaklar" data-ad="Kaynaklar ve sınırlar">
+  <h1>Kaynaklar ve emin olamadıklarım</h1>
+  <p class="giris">Rehber 26 Aralık 2026'da hazırlandı. Bağlantılar internete çıkar; rehberin kendisi internetsiz çalışır.</p>
+  <h2>Kullanılan kaynaklar</h2>
+  <ul class="liste">
+    <li><b>Yataklı Tedavi Kurumlarında Bulaşıcı Hastalık Sürveyans Görevlilerinin Çalışma Usul ve Esasları Hakkında Yönerge</b> (Sağlık Bakanlığı, 2025). İstanbul İl Sağlık Müdürlüğü'nün belge listesinden 26.12.2026'da okundu; bağlantısı <a href="#/yonerge/nerede">Yönerge sayfasında</a></li>
+    <li><b>Sürveyans ve Kontrol Esasları Yönetmeliği</b> (madde 5 ve 10) ve <b>2015/18 sayılı Genelge</b>: görevlendirme, ihbar ve bildirim</li>
+    <li><b>Yataklı Tedavi Kurumları Enfeksiyon Kontrol Yönetmeliği</b> (18.12.2025): komite üyeleri ve enfeksiyon kontrol hemşiresi (madde 5 ve 12)</li>
+    <li><b>Toplum Sağlığı Merkezi ve Bağlı Birimler Yönetmeliği</b> (2015, okunan metin 25.05.2018 değişikliğini içerir): ilçenin görevleri (madde 14)</li>
+    <li><b>İZCİ Kullanım Kılavuzu</b> (16.01.2019), İZCİ → Yardım → Kılavuzlar</li>
+    <li><b>Bulaşıcı Hastalık Bildirim Sistemleri sunumu</b> (09.12.2025), aynı yerde. Süreç durumları, C sinyalleri, performans ölçüleri</li>
+    <li><b>BZBH Tanı Kodları Listesi</b> (güncelleme 02.07.2025), aynı yerde</li>
+    <li><b>İZCİ Duyuruları ve Sık Sorulan Sorular</b>: suçiçeği formu (16.01.2025), COVID-19 kodu, kuduz ekranları (Kasım 2026)</li>
+    <li><b>İZCİ ekranları</b>: menü, listeler, vaka sayfası ve ABE grafiği hastane kullanıcısıyla görüldü (26.12.2026)</li>
+    <li><b>Bulaşıcı Hastalıklar ile Mücadele Rehberi</b> (2018/22 sayılı Genelge eki), <a href="https://hsgm.saglik.gov.tr" target="_blank" rel="noopener">HSGM</a>. Tablo 2 ve salgın incelemesi</li>
+    <li><b>Kızamık yazısı</b>, HSGM, 07.03.2025. Vaka tanımı, örnek, temaslı</li>
+    <li><b>Kuduz Profilaksi Rehberi</b>, HSGM, 2019. Kategori ve doz şemaları</li>
+    <li><b>ABE Sendromik Sürveyans sunumu</b>, HSGM, 17.04.2019. Sinyal geldiğinde yapılacaklar</li>
+    <li><b>Hastalık kartlarının tanım, seyir, tanı ve tedavi bölümleri</b>: Dünya Sağlık Örgütü bilgi notları (Aralık 2026'da okundu), HSGM rehber ve sunumları, CDC ve MSD kılavuzlarının açık özetleri. Örnek hastaların hepsi uydurmadır</li>
+    <li><b>KKKA sunumu</b>, HSGM, 2025 (hekim dışı sağlık personeli için)</li>
+    <li><b>Okula dönüş süreleri</b>: İngiltere Sağlık Güvenliği Kurumu (UKHSA) dışlama tablosu, 17.12.2026 sürümü. Türkiye'de il yazısı farklıysa o geçerlidir</li>
+    <li><b>Aşı takvimi</b>: 1 Eylül 2026 güncellemesini duyuran il sağlık kuruluşu sayfası ve iki hastane sayfası; üçü uyuşuyor</li>
+    <li><b>R0 aralıkları</b>: PubMed Central'daki derleme tablosu (PMC4635729) ve güncel derlemeler. Aşı koruma oranları yaklaşık değerlerdir</li>
+    <li><b>Hastalık Raporları sayfası</b>: seçim ekranı 26.12.2026'da görüldü; sonuç tablosu İZCİ kılavuzu (2019) ve Bildirim Sistemleri sunumundaki (09.12.2025) ekran görüntülerinden anlatıldı. SİNA ve tarih uyarıları aynı sunumdan ve ekranın kendi açıklamasından</li>
+    <li><b>Rotavirüs</b>: Dünya Sağlık Örgütü bilgi sayfaları, İngiltere sağlık hizmeti (NHS) aşı sayfası, Missouri ve Kuzey Dakota sağlık birimlerinin bulaşma ve aşı sayfaları (Aralık 2026'da okundu); etken bildirimi Bildirim Sistemleri sunumundan</li>
+    <li><b>Kronik hepatit B</b>: HSGM "Gebelikte Viral Hepatitlere Yaklaşım" sunumu, Türkiye Viral Hepatit Önleme ve Kontrol Programı 2018–2023, Dünya Sağlık Örgütü 2024 tedavi kılavuzu; bildirim kuralı İZCİ duyurusundan (25.02.2022)</li>
+    <li><b>Örnek tablosu</b>: HSGM <a href="https://hsgm.saglik.gov.tr/depo/birimler/mikrobiyoloji-referans-laboratuvarlari-ve-biyolojik-urunler-db/Dokumanlar/Rehberler/naek-rv5.pdf" target="_blank" rel="noopener">Numune Alma El Kitabı</a> (11.12.2024), HSGM'nin sahada çalışan hekim için laboratuvar rehberi (yaklaşık 2014), Ulusal Mikrobiyoloji Standartları laboratuvar tanı rehberi ve <a href="https://hsgm.saglik.gov.tr/depo/birimler/bulasici-hastaliklar-ve-erken-uyari-db/Birimler/Saha_Epidemiyolojisi_ve_Erken_Uyari/Bulasici_Hastaliklar_ile_Mucadele_Rehberi_Ustyazi.pdf" target="_blank" rel="noopener">Mücadele Rehberi</a></li>
+    <li><b>Paketleme ve taşıma</b>: <a href="https://www.resmigazete.gov.tr/eskiler/2010/09/20100925-5.htm" target="_blank" rel="noopener">enfeksiyöz madde ve klinik örneklerin taşınmasına ilişkin yönetmelik</a> (Resmî Gazete 25.09.2010) ve <a href="https://hsgm.saglik.gov.tr/tr/enfeksiyoz-tehlikeli-madde-tasimaciligi.html" target="_blank" rel="noopener">HSGM taşıma sayfası</a></li>
+    <li><b>Dökülme temizliği, giyme ve çıkarma sırası</b>: HSGM Laboratuvar Güvenliği Rehberi 2021</li>
+    <li><b>İzolasyon süreleri, kapı işaretleri ve personelin işten uzak kalma süreleri</b>: Erciyes Üniversitesi <a href="https://hastaneler.erciyes.edu.tr/Files/infectioncontrol/2f2531a7-e34e-470c-8a87-2adb4876d07f.pdf" target="_blank" rel="noopener">enfeksiyon kontrol el kitabı</a> ve sağlık çalışanı sunumu, Necmettin Erbakan Üniversitesi izolasyon talimatı, Çanakkale Onsekiz Mart Üniversitesi koruyucu ekipman kılavuzu. Bakanlık belgesi değildir</li>
+    <li>Kuluçka, bulaştırma, izolasyon ve etken bilgileri: yaygın kabul gören genel tıbbi bilgi (DSÖ ve CDC yayınlarındaki değerler)</li>
+  </ul>
+  <h2>Emin olamadıklarım: ilk hafta sor</h2>
+  <div class="tablokap"><table><thead><tr><th>Konu</th><th>Durum</th><th>Kime sor?</th></tr></thead><tbody>
+    <tr><td>Fonet'teki tam menü adları</td><td>Fonet ekranlarını görmedim. Zorunlu ekranların Bakanlık adlarını yazdım.</td><td>Bilgi işlem / Fonet</td></tr>
+    <tr><td>2025 Yönergesinin onay günü ve sonradan değişip değişmediği</td><td>Metni okudum. Taranmış kopyada onay günü boş, belge kaydı 19.11.2025. Sonraki bir değişikliğe rastlamadım.</td><td>İl Sağlık, bulaşıcı hastalıklar birimi</td></tr>
+    <tr><td>100 yatak sınırında hangi sayı geçerli?</td><td>Yönerge "yatak kapasitesi" der; tescilli mi fiilî mi yazmaz. Sınıra yakınsan sor.</td><td>Başhekimlik, İl Sağlık</td></tr>
+    <tr><td>C4'ün tam formülü</td><td>Bakanlık yalnız amacını ve 63 gün koşulunu yazmış. 2019 sunumundaki yüzde değerleri 2025 sunumunda yok, bu yüzden kullanmadım.</td><td>İl epidemiyoloji sorumlusu</td></tr>
+    <tr><td>Suçiçeği temaslısına aşı süresi</td><td>HSGM'nin buna özel yazısını bulamadım.</td><td>İl / ilçe aşı birimi</td></tr>
+    <tr><td>KRT mükerrer sorgusu: 30 gün mü, 90 gün mü?</td><td>Aynı sunumda iki sayı da geçiyor.</td><td>Fonet, il KRT sorumlusu</td></tr>
+    <tr><td>Hastalık Raporları'nın sonuç tablosu</td><td>Seçim ekranını gördüm, sonucu canlı açmadım. Kutucukların yeri ve adı sürümle değişmiş olabilir.</td><td>İZCİ → Yardım → Videolar; il İZCİ sorumlusu</td></tr>
+    <tr><td>"(Enf.Etk)" ve "14D_" satırları</td><td>Anlamlarını adlarından ve form geçiş tarihinden çıkardım; belgede açıklaması yok.</td><td>İl bulaşıcı hastalıklar birimi</td></tr>
+    <tr><td>Kronik hepatit B'de ek form</td><td>Sürecin kendiliğinden başladığı yazıyor; inceleme formu istenip istenmediği yazmıyor.</td><td>Vaka sayfasındaki iş listesi, il birimi</td></tr>
+    <tr><td>Rotavirüs aşısı</td><td>2026 takvimini veren sayfalarda yok. Bakanlığın kendi sayfasından ayrıca doğrulayamadım.</td><td>İl / ilçe aşı birimi</td></tr>
+    <tr><td>Hastane kullanıcısının rapor yetkisi</td><td>Zamanındalık ve Aylık Performans sayfaları, baktığım hesapta ana panele geri döndü. Yetki kısıtı olabilir.</td><td>İl İZCİ kullanıcı yöneticisi</td></tr>
+    <tr><td>Özellikli hastalıkların tam listesi</td><td>Belgelerde örneklerle anlatılmış, tam liste yok.</td><td>İl bulaşıcı hastalıklar birimi</td></tr>
+    <tr><td>Okula dönüş süreleri</td><td>Türkiye için tek bir güncel tablo bulamadım; yurt dışı tablosunu temel aldım.</td><td>İlçe Sağlık, okul sağlığı birimi</td></tr>
+    <tr><td>Aşı takviminin resmî sayfası</td><td>Bakanlığın aşı sitesi takvimi düz yazı olarak vermiyor; bilgiyi üç ayrı sağlık kuruluşu sayfasından doğruladım.</td><td>İl / ilçe aşı birimi</td></tr>
+    <tr><td>Antitoksin ve özel ilaçların temini</td><td>Difteri, botulismus ve sıtma ilaçlarının ilden nasıl istendiği belgelerde ayrıntılı yazmıyor.</td><td>İl bulaşıcı hastalıklar birimi</td></tr>
+    <tr><td>Örneğin hangi laboratuvara, hangi araçla, hangi gün gideceği</td><td>Rehberlerdeki laboratuvar listeleri eski. İlden ile değişiyor, bu yüzden boş bıraktım.</td><td>İl halk sağlığı laboratuvarı, il bulaşıcı hastalıklar birimi</td></tr>
+    <tr><td>KKKA örneğinin paket sınıfı</td><td>Taşıma yönetmeliği metninde adıyla geçmiyor. Virüs uluslararası listede en üst sınıfta (UN 2814); hastadan alınan kan için uygulamayı bulamadım.</td><td>İl, Ankara referans laboratuvarı</td></tr>
+    <tr><td>2010 taşıma yönetmeliğinin güncelliği</td><td>Resmî Gazete'deki ilk metni okudum. Sonraki bir değişikliği bulamadım, olmadığını da kanıtlayamadım.</td><td>İl halk sağlığı laboratuvarı</td></tr>
+    <tr><td>Rehberler arasında farklı süreler</td><td>Kızamık sürüntüsünde 4 ve 7 gün, çocuk felci dışkısında 24 ve 72 saat, boğmaca besiyerinde ısı farklı yazıyor. Dar olanı esas aldım, geniş olanı not düştüm.</td><td>Örneğin gideceği laboratuvar</td></tr>
+    <tr><td>Mpox örneğinin taşınması, botulismus örneğinin ısısı</td><td>Mpox için Türkçe resmî taşıma kuralı bulamadım. Botulismusta genel serum ve dışkı kuralını yazdım.</td><td>İl, örnek alınmadan önce</td></tr>
+    <tr><td>Hastalanan ya da temas eden personel kaç gün çalışmaz?</td><td>Bütün hastalıkları kapsayan tek bir Bakanlık tablosu bulamadım. HSGM rehberleri ve bir üniversite hastanesinin el kitabını kullandım.</td><td>Enfeksiyon kontrol komitesi, çalışan sağlığı birimi</td></tr>
+    <tr><td>Mevsim takvimi</td><td>Resmî bir çizelge değil; genel bilgiye göre yaklaşık hazırladım.</td><td>Hastalık Raporları'nda kendi ilçenin son üç yılı</td></tr>
+    <tr><td>Mpox için form ve ihbar</td><td>2018 tablosunda yok.</td><td>İl bulaşıcı hastalıklar birimi</td></tr>
+  </tbody></table></div>
+  <h2>Güvenlik</h2>
+  <ul class="liste"><li>Rehberde gerçek hasta, personel ya da kurum verisi yoktur.</li><li>Dosya internete bağlanmaz, bir yere veri göndermez.</li><li>Yazdığın not, telefon ve işaretler yalnız bu tarayıcıda durur. Tarayıcı verisini silersen gider; <a href="#/defter">yedek al</a>.</li></ul>
+</section>
+</main>
+<div id="bilgiNotu"></div>
+<div id="baski"></div>
+<div id="bildiri" class="bildiri" role="status" aria-live="polite"></div>
