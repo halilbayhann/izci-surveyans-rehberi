@@ -6,7 +6,9 @@ Hastanede ya da ilçe sağlıkta bulaşıcı hastalık sürveyansına yeni başl
 
 ## Kullanmak için
 
-`İzci Sürveyans Rehberi.html` dosyasını indir, çift tıkla. Kurulum yok. Edge ya da Chrome yeterlidir.
+İnternetten açmak için: **https://halilbayhann.github.io/izci-surveyans-rehberi/**
+
+İnternetsiz kullanmak için `İzci Sürveyans Rehberi.html` dosyasını indir, çift tıkla. Kurulum yok. Edge ya da Chrome yeterlidir.
 
 Yazdığın kayıtlar yalnız o tarayıcıda durur. Tarayıcı verisi silinirse kaybolur; **Telefon ve notlar** sayfasından ara sıra yedek al.
 
